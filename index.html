@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn set ads và tracking chiến dịch quảng cáo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--card:#FFFFFF;--ink:#15171C;--muted:#4A505A;--line:#E2DFD8;--accent:#1F4FD1;--accent-soft:#E9EEFB;--warn:#A8400C;--ok:#17683A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--accent)}
+code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:#EEF0F4;padding:.1em .35em;border-radius:5px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px 24px;background:rgba(246,245,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .menu{display:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;font-weight:600;cursor:pointer}
+.search{width:260px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;font-size:15px}
+.progress-pill{font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav.side{position:sticky;top:65px;align-self:start;height:calc(100vh - 65px);overflow:auto;padding:24px 16px 40px 24px;border-right:1px solid var(--line)}
+.nav-group{margin:22px 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--warn)}
+.nav-tab{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700}
+.nav-tab:hover{background:#ECEAE4}
+.nav-item.active .nav-tab{background:var(--accent);color:#fff}
+.nav-toc{list-style:none;margin:4px 0 8px;padding:0 0 0 12px;display:none}
+.nav-item.active .nav-toc{display:block}
+.nav-toc a{display:block;padding:4px 10px;border-left:2px solid var(--line);font-size:14px;line-height:1.4;color:var(--muted);text-decoration:none}
+.nav-toc a:hover,.nav-toc a.here{color:var(--accent);border-left-color:var(--accent)}
+main{padding:40px 48px 120px;min-width:0}
+.hero{margin-bottom:12px}
+.hero h2{display:none}
+body.searching .hero h2{display:block}
+.hero p.k{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.hero h2{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.tab{display:none;max-width:860px}
+.tab.show{display:block}
+body.searching .tab{display:block}
+.tab h1{font-size:36px;line-height:1.2;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.tab h2{font-size:26px;line-height:1.3;margin:48px 0 12px;font-weight:800;letter-spacing:-.01em;padding-top:8px;border-top:1px solid var(--line)}
+.tab h3{font-size:19px;margin:28px 0 8px;font-weight:700}
+.tab p{margin:0 0 14px}
+.tab ul,.tab ol{margin:0 0 16px;padding-left:24px}
+.tab li{margin:4px 0}
+ul.check{list-style:none;padding:0}
+ul.check li{margin:6px 0}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+ul.check input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--ok)}
+ul.check li.done label{background:#EEF6F0;border-color:#CBE3D3}
+ul.check li.done span{color:var(--muted);text-decoration:line-through;text-decoration-color:#9BB8A6}
+.table{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#F1F0EC;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+#thuat-ngu td:first-child{font-weight:700;white-space:nowrap}
+#thuat-ngu td:nth-child(2){color:var(--muted);font-style:italic}
+#thuat-ngu table{table-layout:fixed}
+#thuat-ngu th:nth-child(1){width:22%}#thuat-ngu th:nth-child(2){width:28%}
+.code{position:relative;margin:0 0 20px}
+.code pre{margin:0;padding:18px 20px;background:#15171C;color:#E8EAF0;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.6}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border:1px solid #3A3F47;border-radius:8px;background:#22252C;color:#E8EAF0;font:inherit;font-size:13px;cursor:pointer}
+.copy:hover{background:#2E323A}
+.flow{margin:8px 0 24px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.flow-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.flow-step{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FAFAF8;font-size:15px;line-height:1.35;font-weight:600}
+.flow-step b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px}
+.flow-step.key{border:2px solid var(--accent);background:var(--accent-soft)}
+.flow-step.key b{background:var(--accent)}
+.flow-loop{margin-top:14px;padding:14px;border:2px dashed #B9C6F0;border-radius:14px}
+.flow-label{margin:0 0 10px!important;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.flow figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px;max-width:860px}
+.pager a{flex:1;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:700}
+.pager a small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.pager a.next{text-align:right}
+mark{background:#FFE58A;padding:0 2px;border-radius:3px}
+.noresult{display:none;padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+body.searching .pager{display:none}
+body.searching .tab.hide-search{display:none}
+.tab-tag{display:none;margin:40px 0 0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--warn)}
+body.searching .tab-tag{display:block}
+.footer{margin-top:64px;font-size:14px;color:var(--muted);max-width:860px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:fixed;top:65px;left:0;bottom:0;width:300px;height:auto;background:var(--bg);z-index:15;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 0 100vmax rgba(0,0,0,0);}
+  body.nav-open nav.side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.25)}
+  .top .menu{display:block}
+  .search{width:160px}
+  main{padding:28px 20px 100px}
+  .progress-pill{display:none}
+}
+@media print{
+  .top,nav.side,.pager,.copy{display:none!important}
+  .layout{display:block}
+  .tab{display:block!important;max-width:none;page-break-before:always}
+  .tab:first-of-type{page-break-before:auto}
+  main{padding:0}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="menu" type="button" aria-expanded="false" aria-controls="side">Mục lục</button>
+<h1>Hướng dẫn set ads và tracking chiến dịch quảng cáo</h1>
+<span class="progress-pill" id="pill"></span>
+<input class="search" type="search" placeholder="Tìm, tra thuật ngữ…" aria-label="Tìm trong tài liệu">
+</header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Mục lục">
+<div class="nav-item"><a class="nav-tab" href="#tong-quan">Tổng quan 7 bước</a><ul class="nav-toc"><li><a href="#tong-quan-tong-quan">Tổng quan</a></li><li><a href="#tong-quan-buoc-1-chot-muc-tieu-kpi-va-ngan-sach-truoc-khi-dung-vao-tai">Bước 1: Chốt mục tiêu, KPI và ngân sách trước khi đụng vào tài khoản</a></li><li><a href="#tong-quan-buoc-2-dung-tracking-va-chung-minh-no-chay-truoc-khi-chi-don">Bước 2: Dựng tracking và chứng minh nó chạy trước khi chi đồng nào</a></li><li><a href="#tong-quan-buoc-3-chon-kenh-theo-hanh-vi-khach-hang-roi-don-tien-vao-it">Bước 3: Chọn kênh theo hành vi khách hàng, rồi dồn tiền vào ít chiến dịch</a></li><li><a href="#tong-quan-buoc-4-cau-truc-gon-de-thuat-toan-lam-viec-de-noi-dung-quang">Bước 4: Cấu trúc gọn, để thuật toán làm việc, để nội dung quảng cáo nhắm đúng người</a></li><li><a href="#tong-quan-buoc-5-noi-dung-quang-cao-va-landing-page-quyet-dinh-phan-lo">Bước 5: Nội dung quảng cáo và landing page quyết định phần lớn kết quả</a></li><li><a href="#tong-quan-buoc-6-ra-mat-roi-de-yen-cho-thuat-toan-hoc">Bước 6: Ra mắt rồi để yên cho thuật toán học</a></li><li><a href="#tong-quan-buoc-7-kiem-tra-hang-tuan-theo-mot-thu-tu-co-dinh-va-ket-thu">Bước 7: Kiểm tra hàng tuần theo một thứ tự cố định và kết thúc bằng một quyết định</a></li><li><a href="#tong-quan-12-loi-hay-gap-nhat">12 lỗi hay gặp nhất</a></li><li><a href="#tong-quan-phu-luc-quy-uoc-dat-ten-va-utm">Phụ lục: Quy ước đặt tên và UTM</a></li></ul></div><p class="nav-group">Cài đặt từng kênh</p><div class="nav-item"><a class="nav-tab" href="#gtm-ga4">GTM và GA4</a><ul class="nav-toc"><li><a href="#gtm-ga4-buoc-1-kiem-tra-nhung-gi-dang-chay">Bước 1: Kiểm tra những gì đang chạy</a></li><li><a href="#gtm-ga4-buoc-2-cai-google-tag-manager">Bước 2: Cài Google Tag Manager</a></li><li><a href="#gtm-ga4-buoc-3-tao-ga4-va-gan-google-tag">Bước 3: Tạo GA4 và gắn Google tag</a></li><li><a href="#gtm-ga4-buoc-4-ban-su-kien-chuyen-doi-dung-khoanh-khac">Bước 4: Bắn sự kiện chuyển đổi đúng khoảnh khắc</a></li><li><a href="#gtm-ga4-buoc-5-trigger-tag-ga4-va-key-event">Bước 5: Trigger, tag GA4 và key event</a></li><li><a href="#gtm-ga4-buoc-6-consent-mode-va-quyen-rieng-tu">Bước 6: Consent Mode và quyền riêng tư</a></li><li><a href="#gtm-ga4-buoc-7-utm-cross-domain-va-conversion-linker">Bước 7: UTM, cross-domain và Conversion Linker</a></li><li><a href="#gtm-ga4-buoc-8-kiem-tra-roi-moi-publish">Bước 8: Kiểm tra rồi mới Publish</a></li><li><a href="#gtm-ga4-cong-cu-kiem-tra">Công cụ kiểm tra</a></li><li><a href="#gtm-ga4-loi-thuong-gap">Lỗi thường gặp</a></li></ul></div><div class="nav-item"><a class="nav-tab" href="#google-ads">Google Ads</a><ul class="nav-toc"><li><a href="#google-ads-1-thiet-lap-tai-khoan">1. Thiết lập tài khoản</a></li><li><a href="#google-ads-2-tao-conversion-action">2. Tạo conversion action</a></li><li><a href="#google-ads-3-gan-tag-trong-gtm">3. Gắn tag trong GTM</a></li><li><a href="#google-ads-4-bat-enhanced-conversions">4. Bật Enhanced Conversions</a></li><li><a href="#google-ads-5-chuyen-doi-offline-khi-lead-can-sale-xac-nhan">5. Chuyển đổi offline (khi lead cần sale xác nhận)</a></li><li><a href="#google-ads-6-chien-dich-search">6. Chiến dịch Search</a></li><li><a href="#google-ads-7-performance-max-va-demand-gen">7. Performance Max và Demand Gen</a></li><li><a href="#google-ads-8-chien-luoc-gia-thau-theo-giai-doan">8. Chiến lược giá thầu theo giai đoạn</a></li><li><a href="#google-ads-9-kiem-tra-sau-khi-chay">9. Kiểm tra sau khi chạy</a></li></ul></div><div class="nav-item"><a class="nav-tab" href="#meta">Meta</a><ul class="nav-toc"><li><a href="#meta-1-business-manager-va-quyen-so-huu">1. Business Manager và quyền sở hữu</a></li><li><a href="#meta-2-tao-dataset-va-cai-pixel">2. Tạo dataset và cài Pixel</a></li><li><a href="#meta-3-ban-su-kien-lead">3. Bắn sự kiện Lead</a></li><li><a href="#meta-4-conversions-api-capi">4. Conversions API (CAPI)</a></li><li><a href="#meta-5-kiem-tra">5. Kiểm tra</a></li><li><a href="#meta-6-cau-truc-chien-dich">6. Cấu trúc chiến dịch</a></li><li><a href="#meta-7-lead-form-tren-meta-instant-form">7. Lead Form trên Meta (Instant Form)</a></li><li><a href="#meta-8-danh-gia-va-tat-quang-cao">8. Đánh giá và tắt quảng cáo</a></li></ul></div><div class="nav-item"><a class="nav-tab" href="#tiktok">TikTok</a><ul class="nav-toc"><li><a href="#tiktok-1-tai-khoan">1. Tài khoản</a></li><li><a href="#tiktok-2-cai-pixel">2. Cài Pixel</a></li><li><a href="#tiktok-3-ban-su-kien">3. Bắn sự kiện</a></li><li><a href="#tiktok-4-events-api">4. Events API</a></li><li><a href="#tiktok-5-kiem-tra">5. Kiểm tra</a></li><li><a href="#tiktok-6-cau-truc-chien-dich">6. Cấu trúc chiến dịch</a></li><li><a href="#tiktok-7-video">7. Video</a></li></ul></div><div class="nav-item"><a class="nav-tab" href="#linkedin">LinkedIn</a><ul class="nav-toc"><li><a href="#linkedin-1-tai-khoan">1. Tài khoản</a></li><li><a href="#linkedin-2-cai-insight-tag">2. Cài Insight Tag</a></li><li><a href="#linkedin-3-tao-conversion">3. Tạo conversion</a></li><li><a href="#linkedin-4-kiem-tra">4. Kiểm tra</a></li><li><a href="#linkedin-5-nham-doi-tuong-b2b">5. Nhắm đối tượng B2B</a></li><li><a href="#linkedin-6-dinh-dang-va-gia-thau">6. Định dạng và giá thầu</a></li><li><a href="#linkedin-7-scale">7. Scale</a></li></ul></div><p class="nav-group">Tra cứu</p><div class="nav-item"><a class="nav-tab" href="#thuat-ngu">Từ điển thuật ngữ</a><ul class="nav-toc"><li><a href="#thuat-ngu-chi-so-do-luong">Chỉ số đo lường</a></li><li><a href="#thuat-ngu-tracking-va-do-luong">Tracking và đo lường</a></li><li><a href="#thuat-ngu-cai-dat-chien-dich">Cài đặt chiến dịch</a></li><li><a href="#thuat-ngu-doi-tuong-va-nham-chon">Đối tượng và nhắm chọn</a></li><li><a href="#thuat-ngu-gia-thau-va-toi-uu">Giá thầu và tối ưu</a></li><li><a href="#thuat-ngu-noi-dung-va-trang-dich">Nội dung và trang đích</a></li></ul></div>
+</nav>
+<main>
+<div class="hero"><p class="k">TÀI LIỆU ĐÀO TẠO</p><h2 id="tab-title">Tổng quan 7 bước</h2></div>
+<p class="noresult" id="noresult">Không tìm thấy nội dung phù hợp.</p>
+<section class="tab" id="tong-quan" data-label="Tổng quan 7 bước"><h1>Hướng dẫn set ads và tracking chiến dịch quảng cáo</h1>
+<h2 id="tong-quan-tong-quan">Tổng quan</h2>
+<p>Quảng cáo hiệu quả là một vòng lặp: chốt con số mục tiêu, dựng tracking và chứng minh nó chạy, rồi mới chi tiền. Sau đó kiểm tra mỗi tuần và quay lại thử nội dung mới. Tracking sai thì mọi bước sau đều tối ưu theo số liệu sai.</p>
+<figure class="flow" aria-label="Lộ trình 7 bước và vòng lặp tối ưu hàng tuần">
+<div class="flow-row">
+<div class="flow-step"><b>1</b><span>Mục tiêu, KPI, ngân sách</span></div>
+<div class="flow-step key"><b>2</b><span>Tracking chuẩn, test thử</span></div>
+<div class="flow-step"><b>3</b><span>Chọn kênh, chia tiền</span></div>
+<div class="flow-step"><b>4</b><span>Cấu trúc chiến dịch</span></div>
+</div>
+<div class="flow-loop">
+<p class="flow-label">Lặp lại hằng tuần</p>
+<div class="flow-row">
+<div class="flow-step"><b>5</b><span>Nội dung và landing page</span></div>
+<div class="flow-step"><b>6</b><span>Ra mắt, để yên 7 ngày</span></div>
+<div class="flow-step"><b>7</b><span>Đọc số, ra một quyết định</span></div>
+</div>
+</div>
+</figure>
+<p>Bước 1–4 làm một lần khi dựng chiến dịch. Bước 5–7 lặp lại hàng tuần trong suốt vòng đời chiến dịch.</p>
+<p>Hướng dẫn kỹ thuật cài đặt và gắn tracking cho từng kênh: xem các mục GTM và GA4, Google Ads, Meta, TikTok, LinkedIn ở menu bên trái.</p>
+<h2 id="tong-quan-buoc-1-chot-muc-tieu-kpi-va-ngan-sach-truoc-khi-dung-vao-tai">Bước 1: Chốt mục tiêu, KPI và ngân sách trước khi đụng vào tài khoản</h2>
+<p>Mỗi chiến dịch chỉ có một mục tiêu chính và một con số để thắng hoặc thua. Không có con số này thì không thể quyết định giữ hay tắt.</p>
+<p><strong>Trả lời 6 câu này trên giấy trước:</strong></p>
+<ol><li>Chiến dịch phục vụ mục tiêu gì: nhận diện, lượt truy cập, lead, đơn hàng hay cài app?</li><li>Một chuyển đổi “thật” là gì? Ví dụ: nộp CV thành công, đăng ký sự kiện xong, nhà tuyển dụng tạo tài khoản. Không phải bấm nút.</li><li>Một chuyển đổi đáng bao nhiêu tiền với doanh nghiệp?</li><li>CPA tối đa chịu được là bao nhiêu (ngưỡng hòa vốn)?</li><li>Ngân sách tháng và tuần là bao nhiêu?</li><li>Có ràng buộc gì: khu vực, thương hiệu, chính sách tuyển dụng, đối tượng dưới 18 tuổi?</li></ol>
+<p><strong>Chia chuyển đổi chính và phụ.</strong> Chỉ chuyển đổi chính được dùng để tối ưu giá thầu. Chuyển đổi phụ chỉ để quan sát.</p>
+<div class="table"><table><thead><tr><th>Loại</th><th>Ví dụ</th><th>Dùng để</th></tr></thead><tbody><tr><td>Chính</td><td>Nộp CV thành công, đăng ký sự kiện xong, mua gói</td><td>Tối ưu giá thầu, tính CPA</td></tr><tr><td>Phụ</td><td>Xem trang tin, bấm nút gọi, cuộn 75% trang</td><td>Chẩn đoán phễu, không đặt làm mục tiêu</td></tr><tr><td>Offline</td><td>Lead được sale xác nhận đủ điều kiện, hợp đồng ký</td><td>Đẩy ngược về nền tảng để học chất lượng</td></tr></tbody></table></div>
+<p><strong>KPI theo mục tiêu:</strong></p>
+<div class="table"><table><thead><tr><th>Mục tiêu</th><th>Chỉ số chính</th></tr></thead><tbody><tr><td>Nhận diện</td><td>CPM, Reach, tỷ lệ xem video</td></tr><tr><td>Cân nhắc</td><td>CTR, CPC, thời gian trên trang</td></tr><tr><td>Chuyển đổi</td><td>CPA, ROAS, tỷ lệ chuyển đổi</td></tr></tbody></table></div>
+<p><strong>Tính ngưỡng hòa vốn:</strong> CPA tối đa = giá trị một khách × biên lợi nhuận. Scale đến khi CPA chạm ngưỡng này, không dừng chỉ vì ROAS giảm. Tổng lợi nhuận ròng quan trọng hơn tỷ lệ ROAS.</p>
+<h2 id="tong-quan-buoc-2-dung-tracking-va-chung-minh-no-chay-truoc-khi-chi-don">Bước 2: Dựng tracking và chứng minh nó chạy trước khi chi đồng nào</h2>
+<p>Tracking sai thì thuật toán học sai, nên đây là bước quan trọng nhất. Quy tắc vàng: chỉ ghi nhận khi hành động <strong>thành công thật</strong>, và chỉ coi là xong khi thấy một chuyển đổi thử <strong>đã về tới</strong> nền tảng.</p>
+<h3 id="tong-quan-2-1-cac-thanh-phan-can-co">2.1 Các thành phần cần có</h3>
+<div class="table"><table><thead><tr><th>Thành phần</th><th>Vai trò</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Google Tag Manager (GTM)</td><td>Một container quản lý mọi tag</td><td>Cài một lần trên mọi trang, chỉ một container</td></tr><tr><td>GA4</td><td>Đo hành vi và chuyển đổi tổng thể</td><td>Đánh dấu sự kiện chuyển đổi chính là Key event</td></tr><tr><td>Google Ads conversion + Conversion Linker</td><td>Ghi nhận chuyển đổi về Google Ads, giữ mã gclid</td><td>Bật Enhanced Conversions (gửi email/SĐT đã mã hóa)</td></tr><tr><td>Meta Pixel + Conversions API (CAPI)</td><td>Ghi nhận chuyển đổi về Meta</td><td>Bật Advanced Matching; pixel và CAPI dùng chung event_id để không đếm đôi</td></tr><tr><td>TikTok Pixel (+ Events API)</td><td>Ghi nhận chuyển đổi về TikTok</td><td>Dùng ttq.identify để gửi email/SĐT mã hóa</td></tr><tr><td>LinkedIn Insight Tag</td><td>Chuyển đổi và retarget B2B</td><td>Chỉ cần khi chạy LinkedIn</td></tr><tr><td>Banner đồng ý cookie (Consent Mode v2)</td><td>Tuân thủ quyền riêng tư</td><td>Cấu hình trước khi bật tag quảng cáo</td></tr></tbody></table></div>
+<h3 id="tong-quan-2-2-bat-dung-khoanh-khac-thanh-cong">2.2 Bắt đúng khoảnh khắc thành công</h3>
+<ul><li><strong>Sai:</strong> bắn tag khi bấm nút Gửi. Cách này đếm cả lượt điền lỗi và bot.</li><li><strong>Sai:</strong> bắn tag mỗi lần mở trang cảm ơn mà không chặn. Cách này đếm cả lượt tải lại trang và truy cập trực tiếp.</li><li><strong>Đúng:</strong> nghe sự kiện thành công của công cụ form (HubSpot, Typeform, Google Form nhúng, form tự code) rồi đẩy một sự kiện dataLayer, ví dụ <code>generate_lead</code>, và tag chỉ bắn theo sự kiện đó.</li><li><strong>Form tự code:</strong> kiểm tra nhánh xử lý thành công trong code, vì lỗi phổ biến nhất là nhánh này không có lệnh tracking.</li><li><strong>Chuyển đổi chỉ backend biết</strong> (tạo tài khoản, lead hợp lệ): gửi từ server qua API của nền tảng.</li><li><strong>Mỗi hành động thật chỉ có một conversion action.</strong> Form lead đặt đếm “One”, đơn hàng đặt đếm “Every”.</li></ul>
+<h3 id="tong-quan-2-3-browser-side-hay-server-side">2.3 Browser-side hay server-side</h3>
+<p>Tag trên trình duyệt miễn phí và đủ cho phần lớn trường hợp, nhưng mất khoảng 10–30% chuyển đổi do trình chặn quảng cáo, Safari xóa cookie và người dùng đổi thiết bị. Thứ tự xử lý:</p>
+<ol><li>Bật bản miễn phí trước: Enhanced Conversions cho Google, Advanced Matching cho Meta, <code>ttq.identify</code> cho TikTok.</li><li>Kiểm tra nền tảng web có tích hợp server-side sẵn không (ví dụ Shopify, HubSpot). Nếu có thì dùng.</li><li>Khi ngân sách lớn hoặc số chuyển đổi bị thiếu rõ, cân nhắc server-side: tự gọi API, server-side GTM, hoặc công cụ có sẵn.</li><li>Trước khi thêm bất kỳ nguồn gửi nào, liệt kê những gì đang gửi. Hai nguồn gửi cùng một sự kiện là nguyên nhân hàng đầu của đếm đôi.</li></ol>
+<h3 id="tong-quan-2-4-chuyen-doi-offline">2.4 Chuyển đổi offline</h3>
+<p>Nếu chuyển đổi quan trọng nằm sau form (lead được sale xác nhận, hợp đồng ký), hãy lưu gclid, fbclid và UTM vào CRM cùng lead. Sau đó đẩy kết quả về Google Ads (offline conversion import) và Meta (CAPI). Nền tảng sẽ học tìm lead chất lượng thay vì lead rác.</p>
+<h3 id="tong-quan-2-5-quy-uoc-utm">2.5 Quy ước UTM</h3>
+<p>Mọi link quảng cáo đều gắn UTM theo một quy ước duy nhất, viết thường, không dấu, không khoảng trắng. Mẫu cụ thể ở phần Phụ lục.</p>
+<h3 id="tong-quan-2-6-kiem-tra-truoc-khi-chay">2.6 Kiểm tra trước khi chạy</h3>
+<ol><li>Mở GTM Preview, gửi form thử bằng email dễ nhận ra, ví dụ <code>test+ads@tencongty.vn</code>.</li><li>Xác nhận sự kiện dataLayer xuất hiện đúng một lần và tag bắn.</li><li>Xác nhận chuyển đổi đã về: GA4 DebugView và Meta Test Events hiện trong vài giây. Google Ads có thể trễ đến 24–72 giờ, đó không phải lỗi.</li><li>Kiểm tra link có giữ gclid qua mọi chuyển hướng (http→https, có hay không có www, dấu <code>/</code> cuối).</li><li>Xóa lead thử khỏi CRM.</li></ol>
+<p>Trạng thái chỉ được ghi “xong” khi bước 3 có bằng chứng.</p>
+<h2 id="tong-quan-buoc-3-chon-kenh-theo-hanh-vi-khach-hang-roi-don-tien-vao-it">Bước 3: Chọn kênh theo hành vi khách hàng, rồi dồn tiền vào ít chiến dịch</h2>
+<p>Chọn kênh theo câu hỏi: khách đang <strong>chủ động tìm</strong> (Google Search) hay cần được <strong>khơi nhu cầu</strong> (Meta, TikTok)? Nếu ngân sách nhỏ, bắt đầu với một hoặc hai kênh thay vì rải đều.</p>
+<div class="table"><table><thead><tr><th>Kênh</th><th>Mạnh nhất khi</th><th>Ví dụ áp dụng</th></tr></thead><tbody><tr><td>Google Search</td><td>Người dùng đang tìm đúng thứ bạn có</td><td>“việc làm kế toán quận 7”, “đăng tin tuyển dụng miễn phí”</td></tr><tr><td>Google Performance Max / Demand Gen</td><td>Có nhiều hình ảnh, video, feed tốt; muốn phủ YouTube, Gmail, Display</td><td>Mở rộng sau khi Search đã có chuyển đổi</td></tr><tr><td>Meta (Facebook, Instagram)</td><td>Tạo nhu cầu, hình ảnh mạnh, đối tượng đại chúng</td><td>Sinh viên, người tìm việc, đăng ký sự kiện</td></tr><tr><td>TikTok</td><td>Đối tượng 18–34, có năng lực làm video ngắn</td><td>Sinh viên, Gen Z</td></tr><tr><td>LinkedIn</td><td>B2B, cần lọc theo chức danh, công ty</td><td>Tiếp cận HR, chủ doanh nghiệp; giá cao</td></tr></tbody></table></div>
+<p><strong>Chia ngân sách:</strong></p>
+<ul><li><strong>Giai đoạn thử nghiệm (2–4 tuần đầu):</strong> 70% cho chiến dịch đã chứng minh hoặc an toàn nhất, 30% cho thử nghiệm đối tượng và mẫu quảng cáo mới.</li><li><strong>Giai đoạn scale:</strong> gom tiền vào tổ hợp thắng. Mỗi lần tăng khoảng 20%, không quá 30% một lần vì sẽ làm thuật toán học lại. Chờ 3–5 ngày giữa hai lần tăng.</li><li><strong>Đừng chia nhỏ:</strong> quá nhiều chiến dịch làm mỗi chiến dịch không đủ dữ liệu để học. Meta và Google thường cần khoảng 50 chuyển đổi mỗi tuần mỗi nhóm để ổn định.</li><li><strong>Tách thương hiệu và không thương hiệu:</strong> từ khóa chứa tên thương hiệu luôn có CPA rẻ vì người ta đã biết bạn. Báo cáo gộp, nhưng đặt mục tiêu và tối ưu trên phần không thương hiệu.</li></ul>
+<h2 id="tong-quan-buoc-4-cau-truc-gon-de-thuat-toan-lam-viec-de-noi-dung-quang">Bước 4: Cấu trúc gọn, để thuật toán làm việc, để nội dung quảng cáo nhắm đúng người</h2>
+<p>Cấu trúc chung: Tài khoản → Chiến dịch (một mục tiêu) → Nhóm quảng cáo (một kiểu nhắm) → 3–6 quảng cáo khác nhau. Từ 2026, thuật toán Meta và TikTok tự tìm người tốt hơn bộ lọc thủ công, nên hiểu biết về khách hàng nên đưa vào <strong>nội dung quảng cáo</strong> nhiều hơn là vào <strong>bộ lọc nhắm</strong>.</p>
+<div class="table"><table><thead><tr><th>Nền tảng</th><th>Hiểu biết khách → nội dung</th><th>→ bộ lọc nhắm</th></tr></thead><tbody><tr><td>Meta</td><td>khoảng 80%</td><td>khoảng 20%</td></tr><tr><td>Google Search</td><td>khoảng 40%</td><td>khoảng 60% (từ khóa vẫn quyết định)</td></tr><tr><td>Google PMax / Demand Gen</td><td>khoảng 70%</td><td>khoảng 30%</td></tr><tr><td>LinkedIn</td><td>khoảng 40%</td><td>khoảng 60% (chức danh, công ty chính xác)</td></tr><tr><td>TikTok</td><td>khoảng 70%</td><td>khoảng 30%</td></tr></tbody></table></div>
+<p>Tỷ lệ trên chỉ mang tính định hướng, cần thử trên tài khoản thật.</p>
+<h3 id="tong-quan-google-search">Google Search</h3>
+<ul><li>Bắt đầu từ từ khóa có ý định cao nhất (tên dịch vụ + địa điểm, “đăng ký”, “giá”), rồi mới mở rộng.</li><li>Nhóm từ khóa theo chủ đề hẹp, mỗi nhóm có quảng cáo RSA với tiêu đề chứa từ khóa đó.</li><li>Thêm từ khóa phủ định từ báo cáo cụm từ tìm kiếm thật, không đoán.</li><li>Giá thầu: bắt đầu Maximize Conversions hoặc giới hạn CPC. Khi đã có khoảng 50 chuyển đổi trở lên thì chuyển sang Target CPA hoặc Target ROAS.</li><li>Bật đủ tiện ích: sitelink, callout, structured snippet, số điện thoại.</li></ul>
+<h3 id="tong-quan-google-performance-max">Google Performance Max</h3>
+<ul><li>Chỉ chạy khi tracking chuyển đổi đã chuẩn, vì PMax tối ưu hoàn toàn theo tín hiệu chuyển đổi.</li><li>Cung cấp đủ tài sản: hình ngang, vuông, dọc, video, logo và tiêu đề.</li><li>Loại trừ từ khóa thương hiệu nếu đã có chiến dịch Search thương hiệu riêng.</li><li>Kiểm tra cài đặt tự động lấy hình từ landing page (bật mặc định cho chiến dịch PMax mới từ 04/12/2026).</li></ul>
+<h3 id="tong-quan-meta">Meta</h3>
+<ul><li>Nhắm rộng (Advantage+ audience), để nội dung quảng cáo làm việc nhắm. Không chồng nhiều sở thích.</li><li>Nhiều concept khác nhau thật sự (góc độ, thông điệp, định dạng), không phải 10 bản gần giống nhau.</li><li>Cấu trúc tham khảo: một chiến dịch chính dùng ngân sách CBO cho quảng cáo đã thắng, một chiến dịch thử nghiệm nhỏ cho concept mới.</li><li>Tối ưu theo sự kiện chuyển đổi chính (Lead, CompleteRegistration), không theo click.</li><li>Kiểm tra các tính năng bật mặc định: Advantage+ creative, product browsing, placement Threads.</li><li>Dùng Lead Form trên Meta thì đặt mức “Higher intent” để giảm lead rác, và đẩy kết quả lead về qua CAPI.</li></ul>
+<h3 id="tong-quan-tiktok">TikTok</h3>
+<ul><li>Video dọc, cảm giác tự nhiên như nội dung thường, 3 giây đầu phải giữ người xem.</li><li>Nhắm rộng, tối ưu theo chuyển đổi khi pixel đã có đủ dữ liệu.</li></ul>
+<h3 id="tong-quan-linkedin">LinkedIn</h3>
+<ul><li>Lọc theo chức danh, ngành, quy mô công ty. Tệp đối tượng nên từ 50.000 người trở lên.</li><li>Định dạng phù hợp: Document Ads, Lead Gen Form, Conversation Ads.</li></ul>
+<h3 id="tong-quan-retargeting-va-loai-tru">Retargeting và loại trừ</h3>
+<div class="table"><table><thead><tr><th>Nhóm</th><th>Thời gian</th><th>Thông điệp</th></tr></thead><tbody><tr><td>Nóng (bỏ dở form, xem trang giá)</td><td>1–7 ngày</td><td>Xử lý lý do chưa đăng ký, tạo cảm giác cấp bách</td></tr><tr><td>Ấm (xem trang quan trọng)</td><td>7–30 ngày</td><td>Câu chuyện thành công, bằng chứng</td></tr><tr><td>Lạnh (mọi lượt truy cập)</td><td>30–90 ngày</td><td>Giá trị, nội dung giáo dục</td></tr></tbody></table></div>
+<p>Retarget bằng <strong>ưu đãi khác</strong>, không lặp lại ưu đãi người ta đã bỏ qua. Luôn loại trừ người vừa chuyển đổi (7–14 ngày), khách hiện tại và trang tuyển dụng nội bộ.</p>
+<h2 id="tong-quan-buoc-5-noi-dung-quang-cao-va-landing-page-quyet-dinh-phan-lo">Bước 5: Nội dung quảng cáo và landing page quyết định phần lớn kết quả</h2>
+<p>Thử nghiệm theo thứ tự tác động: <strong>ý tưởng/góc độ</strong> trước, rồi <strong>câu mở đầu/tiêu đề</strong>, phong cách hình ảnh, nội dung thân bài, cuối cùng mới đến nút CTA. Đổi màu nút khi góc độ còn sai là lãng phí ngân sách.</p>
+<h3 id="tong-quan-cong-thuc-viet">Công thức viết</h3>
+<ul><li><strong>PAS:</strong> Vấn đề → Khoét sâu nỗi đau → Giải pháp → CTA.</li><li><strong>BAB:</strong> Hiện tại khó khăn → Tương lai mong muốn → Sản phẩm là cầu nối.</li><li><strong>Bằng chứng trước:</strong> Con số hoặc lời chứng thực → Bạn làm gì → CTA.</li><li><strong>Từ khóa nhận diện:</strong> gọi đúng nhóm người ngay tiêu đề, ví dụ “Sinh viên năm cuối chưa có CV?” hay “Dành cho HR doanh nghiệp SME”.</li><li>Dùng đúng ngôn ngữ khách hàng nói, không dùng thuật ngữ nội bộ.</li></ul>
+<h3 id="tong-quan-video-ngan-15-30-giay">Video ngắn 15–30 giây</h3>
+<ol><li>0–3 giây: câu mở gây chú ý, một câu hỏi hoặc một tuyên bố mạnh.</li><li>3–8 giây: vấn đề người xem đang gặp.</li><li>8–20 giây: giải pháp và lợi ích.</li><li>20–30 giây: CTA rõ ràng.</li></ol>
+<p>Luôn có phụ đề vì phần lớn người xem tắt tiếng. Dùng khung dọc cho Reels, Stories, TikTok và khung vuông hoặc 4:5 cho feed. Quảng cáo trông tự nhiên thường hiệu quả hơn quảng cáo quá bóng bẩy.</p>
+<h3 id="tong-quan-landing-page">Landing page</h3>
+<ul><li><strong>Khớp thông điệp:</strong> tiêu đề landing page lặp lại đúng lời hứa của quảng cáo.</li><li>Tải dưới 3 giây trên di động.</li><li>Một mục tiêu, một CTA chính; bỏ menu và link gây xao nhãng.</li><li>Form càng ngắn càng tốt. Mỗi trường thêm vào phải có lý do.</li><li>Bằng chứng xã hội đặt gần CTA: số người đã đăng ký, logo đối tác, lời chứng thực thật.</li><li>Trang cảm ơn nói rõ bước tiếp theo và chặn việc đếm lại khi tải lại trang.</li></ul>
+<p>Luôn có ít nhất 3 thử nghiệm A/B đang chạy ở đâu đó trong phễu: quảng cáo, landing page, ưu đãi hoặc bước sau chuyển đổi.</p>
+<h2 id="tong-quan-buoc-6-ra-mat-roi-de-yen-cho-thuat-toan-hoc">Bước 6: Ra mắt rồi để yên cho thuật toán học</h2>
+<p>Tuần đầu là giai đoạn học: CPA cao và dao động là bình thường. Sửa liên tục trong giai đoạn này sẽ khiến thuật toán học lại từ đầu.</p>
+<p><strong>Checklist trước khi bấm chạy:</strong></p>
+<ul class="check"><li><label><input type="checkbox"><span>Chuyển đổi thử đã về tới từng nền tảng (Bước 2.6)</span></label></li><li><label><input type="checkbox"><span>Chỉ một conversion action để Primary cho mỗi hành động thật</span></label></li><li><label><input type="checkbox"><span>Landing page tải dưới 3 giây và hiển thị tốt trên di động</span></label></li><li><label><input type="checkbox"><span>Link có UTM đúng quy ước, gclid không bị mất qua chuyển hướng</span></label></li><li><label><input type="checkbox"><span>Ngân sách ngày và lịch chạy đúng</span></label></li><li><label><input type="checkbox"><span>Khu vực, độ tuổi, ngôn ngữ đúng đối tượng</span></label></li><li><label><input type="checkbox"><span>Đã loại trừ khách hiện tại và người vừa chuyển đổi</span></label></li><li><label><input type="checkbox"><span>Mỗi nhóm quảng cáo có 3–6 quảng cáo khác nhau</span></label></li><li><label><input type="checkbox"><span>Tên chiến dịch theo quy ước (Phụ lục)</span></label></li><li><label><input type="checkbox"><span>Quảng cáo tuân thủ chính sách nền tảng (tuyển dụng, không phân biệt đối xử)</span></label></li></ul>
+<p><strong>Trong 7 ngày đầu:</strong></p>
+<ul><li>Không đổi ngân sách quá 20%, không sửa đối tượng, không sửa quảng cáo đang chạy.</li><li>Chỉ can thiệp khi có lỗi rõ: không chi tiền, bị từ chối duyệt, link hỏng, tracking về 0.</li><li>Kiểm tra mỗi ngày 5 phút: tiền chi, lượt hiển thị, click, chuyển đổi có về không.</li><li>Không đánh giá số liệu 3 ngày gần nhất vì chuyển đổi về trễ đến 72 giờ.</li></ul>
+<h2 id="tong-quan-buoc-7-kiem-tra-hang-tuan-theo-mot-thu-tu-co-dinh-va-ket-thu">Bước 7: Kiểm tra hàng tuần theo một thứ tự cố định và kết thúc bằng một quyết định</h2>
+<p>Mỗi tuần kiểm tra theo thứ tự: <strong>tiền chi → lưu lượng → chuyển đổi → nội dung quảng cáo → landing page → tracking</strong>. Nguyên nhân ở bước trên thường giải thích triệu chứng ở bước dưới. Đối chiếu lịch sử thay đổi với mọi biến động.</p>
+<p><strong>Kết thúc mỗi lần kiểm tra bằng đúng một trong bốn quyết định:</strong></p>
+<div class="table"><table><thead><tr><th>Quyết định</th><th>Khi nào</th></tr></thead><tbody><tr><td>GIỮ</td><td>Biến động bình thường, mẫu nhỏ, đang học hoặc số liệu chưa về đủ</td></tr><tr><td>SỬA</td><td>Có vấn đề được gọi tên và cách sửa đã biết</td></tr><tr><td>THỬ</td><td>Có giả thuyết đáng bỏ tiền, kèm chỉ số đo và điều kiện dừng</td></tr><tr><td>ĐIỀU TRA</td><td>Số liệu chưa đáng tin; ưu tiên hơn ba quyết định còn lại</td></tr></tbody></table></div>
+<p><strong>Chẩn đoán nhanh:</strong></p>
+<div class="table"><table><thead><tr><th>Triệu chứng</th><th>Kiểm tra trước</th></tr></thead><tbody><tr><td>CPA cao</td><td>Landing page trước (vấn đề sau click?), rồi góc độ quảng cáo, đối tượng, giá thầu</td></tr><tr><td>CTR thấp</td><td>Nội dung không chạm, sai đối tượng hoặc quảng cáo đã mỏi</td></tr><tr><td>CPM cao</td><td>Đối tượng quá hẹp, cạnh tranh cao (mùa cao điểm), nội dung kém liên quan</td></tr><tr><td>Có click, 0 chuyển đổi</td><td>Tracking: tag có bắn không, gclid có bị mất không</td></tr><tr><td>Chuyển đổi nhiều bất thường</td><td>Đếm đôi: hai nguồn gửi, đếm Every thay vì One, tải lại trang cảm ơn</td></tr><tr><td>Nhiều lead nhưng sale chê rác</td><td>Tag bắn sai khoảnh khắc; cần đẩy kết quả lead từ CRM về nền tảng</td></tr></tbody></table></div>
+<p><strong>Đọc số không khớp giữa các nền tảng:</strong></p>
+<ul><li>GA4 và Google Ads lệch 10–30% là bình thường vì cách tính và ngày ghi nhận khác nhau. Lệch trên khoảng 40%, đổi chiều đột ngột hoặc về 0 thì mới cần điều tra.</li><li>Không bao giờ cộng chuyển đổi của Meta (cửa sổ 7 ngày) với Google (30 ngày) thành một tổng. Đặt cạnh nhau và nhìn CAC tổng thể (tổng chi ÷ tổng khách mới thật).</li></ul>
+<p><strong>Giữ, tắt hay scale:</strong></p>
+<ul><li>Không có quy tắc tắt cứng. Trước khi tắt, kiểm tra cỡ mẫu, độ trễ chuyển đổi và giai đoạn học.</li><li>Đánh giá theo <strong>ý tưởng</strong>, không theo từng quảng cáo: ba cách thể hiện cùng một ý tưởng đều thua thì ý tưởng sai; một cái thua thì cách làm sai.</li><li>Scale quảng cáo thắng bằng các biến thể khác biệt rõ về hình thức, cùng thông điệp.</li><li>Gọi lại lead không chuyển đổi để hỏi lý do. Câu trả lời nguyên văn thành tiêu đề cho quảng cáo retarget xử lý phản đối.</li></ul>
+<p><strong>Báo cáo cuối tuần trong một phút:</strong> kết quả so với mục tiêu (xanh, vàng, đỏ), những thay đổi lớn nhất kèm nguyên nhân và mức chắc chắn, quyết định cho tuần sau. Ghi rõ đâu là sự thật, đâu là giả thuyết, dữ liệu nào còn thiếu.</p>
+<h2 id="tong-quan-12-loi-hay-gap-nhat">12 lỗi hay gặp nhất</h2>
+<div class="table"><table><thead><tr><th>Nhóm</th><th>Lỗi</th><th>Hậu quả</th></tr></thead><tbody><tr><td>Tracking</td><td>Chạy quảng cáo khi chưa kiểm tra chuyển đổi</td><td>Thuật toán học mù, tiền mất không đo được</td></tr><tr><td>Tracking</td><td>Bắn tag khi bấm nút thay vì khi thành công</td><td>Đếm cả lỗi và bot, lead rác</td></tr><tr><td>Tracking</td><td>Đặt lượt xem trang làm chuyển đổi Primary</td><td>Thuật toán mua người xem, không mua người đăng ký</td></tr><tr><td>Tracking</td><td>Pixel và CAPI không dùng chung event_id</td><td>Đếm đôi chuyển đổi</td></tr><tr><td>Chiến lược</td><td>Quá nhiều chiến dịch nhỏ</td><td>Mỗi chiến dịch thiếu dữ liệu để học</td></tr><tr><td>Chiến lược</td><td>Tối ưu sai chỉ số (click thay vì chuyển đổi)</td><td>Nhiều click, ít kết quả</td></tr><tr><td>Chiến lược</td><td>Tắt hoặc sửa giữa giai đoạn học</td><td>Reset học, CPA cao kéo dài</td></tr><tr><td>Nhắm</td><td>Chồng nhiều bộ lọc trên Meta</td><td>Tệp nhỏ, CPM cao</td></tr><tr><td>Nhắm</td><td>Không loại trừ khách cũ và người vừa chuyển đổi</td><td>Trả tiền cho người đã có</td></tr><tr><td>Nội dung</td><td>Mỗi nhóm chỉ một quảng cáo, không làm mới</td><td>Quảng cáo mỏi, CTR giảm dần</td></tr><tr><td>Nội dung</td><td>Quảng cáo và landing page nói hai điều khác nhau</td><td>Người dùng thoát ngay</td></tr><tr><td>Ngân sách</td><td>Tăng hoặc giảm ngân sách quá 30% một lần</td><td>Thuật toán học lại</td></tr></tbody></table></div>
+<h2 id="tong-quan-phu-luc-quy-uoc-dat-ten-va-utm">Phụ lục: Quy ước đặt tên và UTM</h2>
+<p><strong>Tên chiến dịch:</strong> <code>[Nền tảng]_[Mục tiêu]_[Đối tượng]_[Ưu đãi]_[Thời gian]</code></p>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="">META_Lead_SinhVien-HCM_CuocThiCV_2026Q4
+GOOG_Search_KhongThuongHieu_DangTin_Ongoing
+TT_Conv_GenZ_SuKienViecLam_Dec26
+LI_LeadGen_HR-SME_Whitepaper_Dec26</code></pre></div>
+<p><strong>UTM:</strong> viết thường, không dấu, dùng gạch ngang thay khoảng trắng.</p>
+<div class="table"><table><thead><tr><th>Tham số</th><th>Quy ước</th><th>Ví dụ</th></tr></thead><tbody><tr><td>utm_source</td><td>Tên nền tảng</td><td>facebook, google, tiktok, linkedin</td></tr><tr><td>utm_medium</td><td>Loại kênh</td><td>cpc, paid-social</td></tr><tr><td>utm_campaign</td><td>Trùng tên chiến dịch (viết thường)</td><td>meta_lead_sinhvien-hcm_cuocthicv_2026q4</td></tr><tr><td>utm_content</td><td>Concept hoặc tên quảng cáo</td><td>video-hook-cauhoi</td></tr><tr><td>utm_term</td><td>Từ khóa hoặc nhóm đối tượng</td><td>ke-toan-quan-7</td></tr></tbody></table></div>
+<p>Meta và TikTok hỗ trợ tham số động, nên không cần gõ tay từng quảng cáo:</p>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="">utm_source=facebook&amp;utm_medium=paid-social&amp;utm_campaign={{campaign.name}}&amp;utm_content={{ad.name}}</code></pre></div>
+<p>Google Ads bật auto-tagging (gclid) và có thể thêm UTM ở Final URL suffix cấp tài khoản.</p>
+<p><strong>Nguồn:</strong> nội dung tổng hợp từ hai skill <code>ads</code> và <code>conversion-tracking</code> (bộ coreyhaines31/marketingskills). Các tỷ lệ và ngưỡng là định hướng, cần kiểm chứng trên tài khoản thật.</p></section>
+<section class="tab" id="gtm-ga4" data-label="GTM và GA4"><h1>GTM và GA4</h1>
+<p>Làm tab này trước mọi kênh: GTM là nơi chứa tag của tất cả nền tảng, còn GA4 là nơi đối chiếu số liệu độc lập. Đích đến là một sự kiện dataLayer chuẩn, ví dụ <code>generate_lead</code>, chỉ bắn khi form gửi thành công. Mọi tag Google, Meta, TikTok, LinkedIn đều nghe chung sự kiện đó.</p>
+<h2 id="gtm-ga4-buoc-1-kiem-tra-nhung-gi-dang-chay">Bước 1: Kiểm tra những gì đang chạy</h2>
+<p>Trước khi cài gì, mở mã nguồn trang (Ctrl+U) và tìm:</p>
+<div class="table"><table><thead><tr><th>Tìm chuỗi</th><th>Nghĩa là</th></tr></thead><tbody><tr><td><code>GTM-</code></td><td>Đã có Google Tag Manager</td></tr><tr><td><code>gtag/js?id=G-</code></td><td>GA4 cài thẳng, không qua GTM</td></tr><tr><td><code>gtag/js?id=AW-</code></td><td>Tag Google Ads cài thẳng</td></tr><tr><td><code>fbq(&#x27;init&#x27;</code></td><td>Meta Pixel</td></tr><tr><td><code>ttq.load</code></td><td>TikTok Pixel</td></tr><tr><td><code>_linkedin_partner_id</code></td><td>LinkedIn Insight Tag</td></tr></tbody></table></div>
+<p>Ngoài ra phải hỏi dev hoặc người quản lý web: có gửi chuyển đổi từ server không (Meta CAPI, tích hợp sẵn của HubSpot hay Shopify, Zapier, upload offline)? Những nguồn này không để lại dấu vết trong mã trang. Thêm một nguồn gửi mới khi chưa biết nguồn cũ là cách nhanh nhất để đếm đôi.</p>
+<h2 id="gtm-ga4-buoc-2-cai-google-tag-manager">Bước 2: Cài Google Tag Manager</h2>
+<ol><li>Vào tagmanager.google.com, tạo Account (tên công ty) và Container (tên miền, loại Web).</li><li>Dán đoạn mã thứ nhất vào <code>&lt;head&gt;</code>, đoạn <code>&lt;noscript&gt;</code> ngay sau thẻ <code>&lt;body&gt;</code>, trên <strong>mọi trang</strong>.</li><li>Mỗi website chỉ một container. Hai container cùng chạy là nguồn đếm đôi phổ biến.</li><li>Đặt tên tag, trigger theo quy ước để người sau đọc được:</li></ol>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="">Tag:      GA4 - Event - generate_lead
+Tag:      GAds - Conversion - Nop CV
+Tag:      Meta - Lead
+Trigger:  CE - generate_lead          (CE = Custom Event)
+Variable: DLV - form_name             (DLV = Data Layer Variable)</code></pre></div>
+<h2 id="gtm-ga4-buoc-3-tao-ga4-va-gan-google-tag">Bước 3: Tạo GA4 và gắn Google tag</h2>
+<ol><li>analytics.google.com → Admin → Create → Property. Đặt múi giờ <strong>(GMT+07:00) Việt Nam</strong> và tiền tệ <strong>VND</strong> ngay từ đầu.</li><li>Admin → Data streams → Add stream → Web. Nhập tên miền, lấy <strong>Measurement ID</strong> dạng <code>G-XXXXXXX</code>.</li><li>Bật Enhanced measurement (lượt cuộn, click ra ngoài, tải file, tìm kiếm trong trang).</li><li>Trong GTM: Tags → New → <strong>Google tag</strong>, nhập <code>G-XXXXXXX</code>, trigger <strong>Initialization - All Pages</strong>.</li><li>Admin → Data retention → đổi thành <strong>14 tháng</strong> (mặc định chỉ 2 tháng).</li></ol>
+<h2 id="gtm-ga4-buoc-4-ban-su-kien-chuyen-doi-dung-khoanh-khac">Bước 4: Bắn sự kiện chuyển đổi đúng khoảnh khắc</h2>
+<p>Đây là bước quyết định tracking đúng hay sai. Code chỉ được đẩy sự kiện khi <strong>server đã xác nhận</strong> form gửi thành công:</p>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="javascript">// Đặt trong nhánh xử lý THÀNH CÔNG của form, không đặt ở sự kiện click nút
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+  event: &#x27;generate_lead&#x27;,
+  form_name: &#x27;nop_cv&#x27;,          // tên form để phân biệt
+  lead_type: &#x27;ung_vien&#x27;,        // hoặc &#x27;nha_tuyen_dung&#x27;
+  event_id: &#x27;lead_&#x27; + Date.now() // dùng chung cho Meta Pixel và CAPI để chống đếm đôi
+});</code></pre></div>
+<p>Cách bắt thành công theo từng loại form:</p>
+<div class="table"><table><thead><tr><th>Loại form</th><th>Tín hiệu thành công</th></tr></thead><tbody><tr><td>Form tự code (AJAX)</td><td>Trong callback khi API trả về thành công, không phải lúc bấm nút</td></tr><tr><td>Contact Form 7 (WordPress)</td><td>Sự kiện DOM <code>wpcf7mailsent</code></td></tr><tr><td>HubSpot Forms</td><td>Callback <code>onFormSubmitted</code> trong mã nhúng</td></tr><tr><td>Typeform</td><td>Callback <code>onSubmit</code> của embed SDK</td></tr><tr><td>Google Form nhúng iframe</td><td>Không bắt được đáng tin từ trang cha. Nên đổi sang form tự code hoặc chuyển hướng đến trang cảm ơn</td></tr><tr><td>Chuyển hướng đến trang cảm ơn</td><td>Trigger Page View theo URL <code>/cam-on</code>, kèm chặn tải lại trang và truy cập trực tiếp</td></tr></tbody></table></div>
+<p>Tên sự kiện nên dùng theo chuẩn GA4 để mọi nền tảng dễ ánh xạ:</p>
+<div class="table"><table><thead><tr><th>Hành động thật</th><th>Sự kiện GA4</th><th>Meta</th><th>TikTok</th></tr></thead><tbody><tr><td>Gửi form, nộp CV, đăng ký sự kiện</td><td><code>generate_lead</code></td><td><code>Lead</code></td><td><code>SubmitForm</code></td></tr><tr><td>Tạo tài khoản</td><td><code>sign_up</code></td><td><code>CompleteRegistration</code></td><td><code>CompleteRegistration</code></td></tr><tr><td>Mua gói, thanh toán</td><td><code>purchase</code></td><td><code>Purchase</code></td><td><code>CompletePayment</code></td></tr><tr><td>Xem trang quan trọng (phụ)</td><td><code>view_item</code></td><td><code>ViewContent</code></td><td><code>ViewContent</code></td></tr></tbody></table></div>
+<h2 id="gtm-ga4-buoc-5-trigger-tag-ga4-va-key-event">Bước 5: Trigger, tag GA4 và key event</h2>
+<ol><li>GTM → Triggers → New → <strong>Custom Event</strong>, Event name <code>generate_lead</code>.</li><li>Variables → New → <strong>Data Layer Variable</strong> cho <code>form_name</code>, <code>lead_type</code>, <code>event_id</code>.</li><li>Tags → New → <strong>Google Analytics: GA4 Event</strong>, Event name <code>generate_lead</code>, thêm parameter <code>form_name</code>, <code>lead_type</code>. Trigger: <code>CE - generate_lead</code>.</li><li>Gửi một form thử để sự kiện xuất hiện, rồi vào GA4 Admin → Events → bật <strong>Mark as key event</strong> cho <code>generate_lead</code>. Bảng này có thể mất đến 24 giờ mới hiện sự kiện.</li></ol>
+<h2 id="gtm-ga4-buoc-6-consent-mode-va-quyen-rieng-tu">Bước 6: Consent Mode và quyền riêng tư</h2>
+<ul><li>Nếu có khách từ EU hoặc Anh: bắt buộc banner đồng ý cookie hỗ trợ <strong>Consent Mode v2</strong> (Cookiebot, CookieYes, OneTrust...). Tag quảng cáo chờ <code>ad_storage</code>, GA4 chờ <code>analytics_storage</code>.</li><li>Tại Việt Nam: nên có banner và chính sách quyền riêng tư theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân. Hỏi bộ phận pháp chế để chốt cấu hình.</li><li>Người từ chối cookie sẽ không được đếm, với mọi phương pháp. Đó không phải lỗi tracking.</li></ul>
+<h2 id="gtm-ga4-buoc-7-utm-cross-domain-va-conversion-linker">Bước 7: UTM, cross-domain và Conversion Linker</h2>
+<ul><li>Thêm tag <strong>Conversion Linker</strong> trong GTM, trigger All Pages. Tag này lưu gclid vào cookie để Google Ads ghi nhận chuyển đổi.</li><li>Nếu khách đi qua nhiều tên miền (ví dụ landing page ở tên miền khác trang đăng ký): GA4 Admin → Data streams → Configure tag settings → <strong>Configure your domains</strong>, thêm tất cả tên miền.</li><li>Mọi link quảng cáo gắn UTM theo quy ước ở tab Tổng quan, phần Phụ lục.</li><li>Kiểm tra chuyển hướng (http→https, có hay không www, dấu <code>/</code> cuối) không làm mất tham số <code>?gclid=</code> và <code>?utm_</code>.</li></ul>
+<h2 id="gtm-ga4-buoc-8-kiem-tra-roi-moi-publish">Bước 8: Kiểm tra rồi mới Publish</h2>
+<ol><li>GTM → <strong>Preview</strong>, mở trang có form, gửi thử bằng email dễ nhận ra như <code>test+ads@tencongty.vn</code>.</li><li>Trong Tag Assistant: sự kiện <code>generate_lead</code> xuất hiện <strong>đúng một lần</strong>, tag GA4 ở trạng thái <strong>Fired</strong>.</li><li>GA4 → Admin → <strong>DebugView</strong>: sự kiện hiện trong vài giây.</li><li>GTM → <strong>Submit</strong>, đặt tên phiên bản có nội dung, ví dụ <code>v12 - them generate_lead form nop CV</code>. Tên này giúp quay lại khi có lỗi.</li><li>Hôm sau: kiểm tra Reports → Realtime và Key events. GA4 cần 24–48 giờ để xử lý, đừng đánh giá số trong ngày.</li><li>Xóa lead thử khỏi CRM.</li></ol>
+<h2 id="gtm-ga4-cong-cu-kiem-tra">Công cụ kiểm tra</h2>
+<div class="table"><table><thead><tr><th>Công cụ</th><th>Dùng để</th></tr></thead><tbody><tr><td>GTM Preview + Tag Assistant</td><td>Xem sự kiện và tag nào bắn</td></tr><tr><td>GA4 DebugView</td><td>Thấy sự kiện về GA4 trong vài giây</td></tr><tr><td>Chrome DevTools → Network</td><td>Xem request thật gửi đi (lọc <code>collect</code>, <code>facebook</code>, <code>tiktok</code>)</td></tr><tr><td>Meta Pixel Helper (tiện ích Chrome)</td><td>Kiểm tra Meta Pixel</td></tr><tr><td>TikTok Pixel Helper (tiện ích Chrome)</td><td>Kiểm tra TikTok Pixel</td></tr></tbody></table></div>
+<h2 id="gtm-ga4-loi-thuong-gap">Lỗi thường gặp</h2>
+<ul><li><strong>Sự kiện bắn hai lần:</strong> mã phát hiện form được cài cả trong <code>&lt;head&gt;</code> lẫn trong GTM. Gỡ một chỗ.</li><li><strong>DebugView trống:</strong> trình chặn quảng cáo đang bật, hoặc chưa bật chế độ debug. Thử bằng cửa sổ ẩn danh không có tiện ích.</li><li><strong>Có trong DebugView nhưng không có trong báo cáo:</strong> do consent hoặc bộ lọc dữ liệu nội bộ.</li><li><strong>GA4 và Google Ads lệch 10–30%:</strong> bình thường, do cách tính và ngày ghi nhận khác nhau.</li></ul></section>
+<section class="tab" id="google-ads" data-label="Google Ads"><h1>Google Ads</h1>
+<p>Google Ads cần ba thứ đúng trước khi chạy: một conversion action Primary cho mỗi hành động thật, auto-tagging bật để có gclid, và Conversion Linker lưu gclid trên web. Làm xong tab GTM và GA4 rồi mới làm tab này.</p>
+<h2 id="google-ads-1-thiet-lap-tai-khoan">1. Thiết lập tài khoản</h2>
+<ul class="check"><li><label><input type="checkbox"><span>Tạo tài khoản ở chế độ <strong>Expert mode</strong>, không dùng Smart mode (Smart mode ẩn menu Goals).</span></label></li><li><label><input type="checkbox"><span>Múi giờ GMT+7, tiền tệ VND. Hai thứ này không sửa được sau khi tạo.</span></label></li><li><label><input type="checkbox"><span>Thêm phương thức thanh toán, xác minh nhà quảng cáo (Advertiser verification) khi Google yêu cầu.</span></label></li><li><label><input type="checkbox"><span>Cấp quyền theo email cá nhân của từng người, không dùng chung một tài khoản Google.</span></label></li><li><label><input type="checkbox"><span>Admin → Account settings → <strong>Auto-tagging: Bật</strong>.</span></label></li><li><label><input type="checkbox"><span>Liên kết GA4: GA4 Admin → Product links → Google Ads links.</span></label></li></ul>
+<h2 id="google-ads-2-tao-conversion-action">2. Tạo conversion action</h2>
+<p>Goals → Conversions → Summary → <strong>+ Create conversion action</strong> → Website. Bỏ qua gợi ý “Automatically without code” (nó đếm lượt tải trang, không đếm lượt gửi thật), chọn thêm thủ công.</p>
+<div class="table"><table><thead><tr><th>Hành động</th><th>Category</th><th>Value</th><th>Count</th><th>Primary?</th></tr></thead><tbody><tr><td>Nộp CV, đăng ký sự kiện, gửi form</td><td>Submit lead form</td><td>Giá trị ước tính cố định</td><td>One</td><td>Có</td></tr><tr><td>Tạo tài khoản</td><td>Sign-up</td><td>Giá trị ước tính cố định</td><td>One</td><td>Có nếu là mục tiêu chính</td></tr><tr><td>Mua gói, thanh toán</td><td>Purchase</td><td>Giá trị đơn hàng (động)</td><td>Every</td><td>Có</td></tr><tr><td>Bấm số điện thoại</td><td>Phone call lead</td><td>Không</td><td>One</td><td>Không (Secondary)</td></tr><tr><td>Xem trang giá, cuộn trang</td><td>Page view</td><td>Không</td><td>One</td><td>Không (Secondary)</td></tr></tbody></table></div>
+<p>Sau khi lưu, mở action → Tag setup → <strong>Use Google Tag Manager</strong>, ghi lại <strong>Conversion ID</strong> (chỉ gồm số) và <strong>Conversion label</strong>.</p>
+<p>Gán giá trị cho lead dù chỉ ước tính: ví dụ nếu 10 lead ra 1 khách trị giá 5 triệu thì mỗi lead đáng 500.000đ. Có giá trị thì sau này mới dùng được Target ROAS.</p>
+<h2 id="google-ads-3-gan-tag-trong-gtm">3. Gắn tag trong GTM</h2>
+<ol><li>Tags → New → <strong>Google Ads Conversion Tracking</strong>. Nhập Conversion ID và Label. Value và Transaction ID lấy từ Data Layer Variable nếu có. Trigger: <code>CE - generate_lead</code>.</li><li>Tags → New → <strong>Conversion Linker</strong>, trigger All Pages. Mỗi container chỉ một tag này.</li><li>Tags → New → Google tag với ID <code>AW-XXXXXXX</code> (nếu chưa có) để dùng cho remarketing, trigger Initialization - All Pages.</li><li>Preview → gửi form thử → tag Google Ads phải ở trạng thái Fired đúng một lần → Submit.</li></ol>
+<h2 id="google-ads-4-bat-enhanced-conversions">4. Bật Enhanced Conversions</h2>
+<p>Enhanced Conversions gửi email và số điện thoại đã mã hóa SHA-256 để Google khớp được cả những chuyển đổi mất cookie hoặc đổi thiết bị. Miễn phí, nên bật ngay.</p>
+<ol><li>Goals → Settings → <strong>Enhanced conversions for web: Bật</strong>, phương thức Google Tag Manager.</li><li>Đẩy email và số điện thoại vào dataLayer cùng sự kiện thành công (tag tự mã hóa):</li></ol>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="javascript">window.dataLayer.push({
+  event: &#x27;generate_lead&#x27;,
+  user_data: {
+    email: &#x27;ten@example.com&#x27;,
+    phone_number: &#x27;+84901234567&#x27;   // định dạng quốc tế E.164
+  }
+});</code></pre></div>
+<ol start="3"><li>Trong tag Google Ads Conversion → <strong>Include user-provided data from your website</strong> → New variable → <strong>User-Provided Data</strong>, chọn Manual configuration, trỏ email và phone tới Data Layer Variable <code>user_data.email</code>, <code>user_data.phone_number</code>.</li><li>Sau vài ngày, kiểm tra cột <strong>Enhanced conversions</strong> trong Diagnostics của conversion action.</li></ol>
+<p>Không bao giờ đưa email hay số điện thoại vào URL hoặc tham số GA4.</p>
+<h2 id="google-ads-5-chuyen-doi-offline-khi-lead-can-sale-xac-nhan">5. Chuyển đổi offline (khi lead cần sale xác nhận)</h2>
+<ul><li>Lưu <code>gclid</code> vào trường ẩn của form và vào CRM cùng lead.</li><li>Khi sale đánh dấu lead hợp lệ hoặc ký hợp đồng, upload lại qua Goals → Uploads (file CSV), qua tích hợp HubSpot/Salesforce, hoặc qua API.</li><li>Tạo action riêng “Lead hợp lệ”. Khi đủ số lượng, chuyển action này làm Primary để thuật toán tìm lead chất lượng thay vì lead rác.</li></ul>
+<h2 id="google-ads-6-chien-dich-search">6. Chiến dịch Search</h2>
+<p><strong>Cấu trúc:</strong></p>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="">GOOG_Search_ThuongHieu_Ongoing          ← từ khóa chứa tên thương hiệu
+GOOG_Search_KhongThuongHieu_&lt;ChuDe&gt;     ← mỗi chủ đề lớn một chiến dịch
+   └ Nhóm quảng cáo theo cụm ý định hẹp (5–20 từ khóa)
+        └ 1–2 RSA, tiêu đề chứa từ khóa của nhóm</code></pre></div>
+<p><strong>Cài đặt chiến dịch:</strong></p>
+<ul><li>Networks: tắt <strong>Display Network</strong>, tắt Search Partners lúc đầu.</li><li>Locations: chọn <strong>Presence: People in or regularly in your targeted locations</strong>, không chọn “interest”.</li><li>Language: Tiếng Việt và Tiếng Anh.</li><li>Goal của chiến dịch trỏ đúng conversion action Primary.</li></ul>
+<p><strong>Từ khóa:</strong></p>
+<ul><li>Bắt đầu từ ý định cao nhất: dịch vụ + địa điểm, dịch vụ + “đăng ký”, “giá”, “miễn phí”.</li><li>Loại đối sánh: Phrase và Exact lúc đầu. Chỉ dùng Broad khi đã có Smart Bidding và đủ dữ liệu chuyển đổi.</li><li>Danh sách từ phủ định dùng chung cho tài khoản, bổ sung hàng tuần từ báo cáo <strong>Search terms</strong>, không đoán.</li><li><strong>Lưu ý riêng cho ngành tuyển dụng:</strong> nhiều checklist mẫu khuyên phủ định “việc làm”, “tuyển dụng”, “jobs”. Với trang việc làm thì đây là từ khóa chính, tuyệt đối không phủ định.</li></ul>
+<p><strong>Quảng cáo RSA và tài sản:</strong></p>
+<ul><li>RSA tối đa 15 tiêu đề (30 ký tự) và 4 mô tả (90 ký tự). Nên có ít nhất 8–10 tiêu đề khác nhau thật.</li><li>Ít nhất 4 sitelink, 4 callout, structured snippet, số điện thoại, logo và hình ảnh.</li><li>Final URL là landing page đúng chủ đề của nhóm, không phải trang chủ.</li></ul>
+<h2 id="google-ads-7-performance-max-va-demand-gen">7. Performance Max và Demand Gen</h2>
+<ul><li>Chỉ chạy khi tracking đã chuẩn và Search đã có chuyển đổi, vì PMax tối ưu hoàn toàn theo tín hiệu chuyển đổi.</li><li>Asset group: tối đa 15 hình (ngang 1,91:1, vuông 1:1, dọc 4:5), video dọc và ngang, logo, 5 tiêu đề ngắn, 5 tiêu đề dài, 4 mô tả.</li><li>Audience signal: danh sách khách hàng (Customer Match), người truy cập web, từ khóa tìm kiếm. Đây chỉ là gợi ý cho thuật toán, không phải giới hạn.</li><li>Loại trừ từ khóa thương hiệu (Brand exclusions) nếu đã có chiến dịch Search thương hiệu.</li><li>Từ 04/12/2026, chiến dịch PMax mới mặc định bật tự lấy hình từ landing page. Kiểm tra tại Settings → Asset optimization → Images nếu không muốn.</li></ul>
+<h2 id="google-ads-8-chien-luoc-gia-thau-theo-giai-doan">8. Chiến lược giá thầu theo giai đoạn</h2>
+<div class="table"><table><thead><tr><th>Giai đoạn</th><th>Giá thầu</th><th>Khi chuyển sang bước sau</th></tr></thead><tbody><tr><td>Mới chạy, chưa có dữ liệu</td><td>Maximize Clicks có giới hạn CPC, hoặc Maximize Conversions</td><td>Khi đã có chuyển đổi đều đặn</td></tr><tr><td>Có chuyển đổi</td><td>Maximize Conversions</td><td>Khi có khoảng 30–50 chuyển đổi trong 30 ngày</td></tr><tr><td>Đủ dữ liệu</td><td>Target CPA, đặt bằng CPA thực tế 30 ngày qua</td><td>Khi có giá trị chuyển đổi tin cậy</td></tr><tr><td>Có giá trị</td><td>Maximize Conversion Value → Target ROAS</td><td>—</td></tr></tbody></table></div>
+<p>Mỗi lần đổi chiến lược giá thầu hay đổi ngân sách quá 20% đều khiến chiến dịch học lại.</p>
+<h2 id="google-ads-9-kiem-tra-sau-khi-chay">9. Kiểm tra sau khi chạy</h2>
+<ol><li>Conversion action hiện <strong>Unverified</strong> trong 48–72 giờ đầu là bình thường, sau đó phải chuyển sang <strong>Recording conversions</strong>.</li><li>Chỉ chuyển đổi sau một lần click quảng cáo mới được ghi nhận. Gửi form thử mà không click quảng cáo sẽ không hiện.</li><li>Click quảng cáo của mình một lần và kiểm tra URL landing có <code>?gclid=</code>.</li><li>Trong Summary chỉ có <strong>một</strong> action Primary cho mỗi hành động. Nếu có cả tag Google Ads và sự kiện GA4 import cho cùng một form, để tag Google Ads là Primary, GA4 import là Secondary.</li><li>Không đánh giá số liệu 3 ngày gần nhất vì chuyển đổi ghi theo ngày click và về trễ.</li></ol></section>
+<section class="tab" id="meta" data-label="Meta"><h1>Meta (Facebook, Instagram)</h1>
+<p>Meta cần Pixel trên mọi trang, sự kiện chuẩn <code>Lead</code> bắn đúng lúc gửi thành công, và càng sớm càng tốt có thêm Conversions API (CAPI) dùng chung <code>event_id</code> với Pixel. Sau đó nhắm rộng và để nội dung quảng cáo làm việc nhắm.</p>
+<h2 id="meta-1-business-manager-va-quyen-so-huu">1. Business Manager và quyền sở hữu</h2>
+<ul class="check"><li><label><input type="checkbox"><span>Tạo <strong>Business Portfolio</strong> ở business.facebook.com bằng tài khoản công ty, không dùng tài khoản quảng cáo cá nhân.</span></label></li><li><label><input type="checkbox"><span>Tài khoản quảng cáo, Fanpage, Instagram, Pixel đều thuộc Business Portfolio của công ty. Agency chỉ được cấp quyền đối tác, không sở hữu.</span></label></li><li><label><input type="checkbox"><span>Ít nhất hai quản trị viên, bật xác thực hai lớp cho mọi người.</span></label></li><li><label><input type="checkbox"><span>Brand Safety → Domains → <strong>xác minh tên miền</strong> (thêm thẻ meta hoặc bản ghi DNS TXT).</span></label></li><li><label><input type="checkbox"><span>Múi giờ và tiền tệ của tài khoản quảng cáo: GMT+7, VND.</span></label></li></ul>
+<h2 id="meta-2-tao-dataset-va-cai-pixel">2. Tạo dataset và cài Pixel</h2>
+<ol><li>Events Manager → <strong>Connect data</strong> → Web. Đặt tên theo tên miền. Mỗi website chỉ một dataset; nếu đã có thì dùng lại.</li><li>Settings → copy <strong>Dataset ID</strong> (15–16 chữ số). Dataset ID và Pixel ID là một.</li><li>Trong GTM: Tags → New → Custom HTML, dán mã nền Meta Pixel (bỏ phần <code>&lt;noscript&gt;</code>), trigger <strong>All Pages</strong>, tên <code>Meta - Base Code</code>. Có thể dùng template “Facebook Pixel” trong Community Template Gallery thay cho Custom HTML.</li><li>Settings của dataset → bật <strong>Automatic advanced matching</strong> (miễn phí, tăng khả năng khớp người dùng).</li></ol>
+<p>Chỉ cài một lần. Pixel cài cả trong theme, plugin WordPress và GTM là lỗi đếm đôi phổ biến nhất.</p>
+<h2 id="meta-3-ban-su-kien-lead">3. Bắn sự kiện Lead</h2>
+<p>Dùng sự kiện <strong>chuẩn</strong> <code>Lead</code>, <code>CompleteRegistration</code>, <code>Purchase</code>. Tên tự đặt sẽ bị Meta chặn cho đến khi duyệt, và phải bọc thêm Custom Conversion mới tối ưu được.</p>
+<p>Tag Custom HTML, trigger <code>CE - generate_lead</code>:</p>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="html">&lt;script&gt;
+  fbq(&#x27;track&#x27;, &#x27;Lead&#x27;,
+    { content_name: {{DLV - form_name}} },
+    { eventID: {{DLV - event_id}} }   // bắt buộc nếu chạy thêm CAPI
+  );
+&lt;/script&gt;</code></pre></div>
+<p>Đánh dấu tag này chạy sau tag Base Code: Advanced settings → Tag sequencing → Fire a tag before: <code>Meta - Base Code</code>.</p>
+<h2 id="meta-4-conversions-api-capi">4. Conversions API (CAPI)</h2>
+<p>CAPI gửi cùng sự kiện từ server tới Meta, không bị trình chặn quảng cáo hay giới hạn cookie của Safari, và gửi kèm email, số điện thoại đã mã hóa để tăng khớp. Browser mất khoảng 10–30% chuyển đổi, CAPI lấy lại phần lớn số đó.</p>
+<div class="table"><table><thead><tr><th>Cách làm</th><th>Phù hợp khi</th><th>Chi phí, công sức</th></tr></thead><tbody><tr><td>Tích hợp sẵn của nền tảng (Shopify, WooCommerce plugin, HubSpot)</td><td>Web chạy trên nền tảng có hỗ trợ</td><td>Miễn phí, vài phút</td></tr><tr><td>Conversions API Gateway</td><td>Muốn Meta lo hạ tầng</td><td>Trả phí server cloud</td></tr><tr><td>Server-side GTM (tự host hoặc Stape, TAGGRS)</td><td>Đã dùng GTM, muốn một đường cho mọi nền tảng</td><td>Trả phí host, cần người biết kỹ thuật</td></tr><tr><td>Dev tự gọi API</td><td>Web tự code, có backend</td><td>Công dev</td></tr></tbody></table></div>
+<p>Yêu cầu khi dev tự gọi API: <code>POST graph.facebook.com/&lt;version&gt;/&lt;dataset_id&gt;/events</code> với access token tạo trong Events Manager → Settings. Mỗi sự kiện cần:</p>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="json">{
+  &quot;event_name&quot;: &quot;Lead&quot;,
+  &quot;event_time&quot;: 1797612000,
+  &quot;event_id&quot;: &quot;lead_1797612000123&quot;,
+  &quot;action_source&quot;: &quot;website&quot;,
+  &quot;event_source_url&quot;: &quot;https://tencongty.vn/nop-cv&quot;,
+  &quot;user_data&quot;: {
+    &quot;em&quot;: [&quot;&lt;sha256 email viết thường, bỏ khoảng trắng&gt;&quot;],
+    &quot;ph&quot;: [&quot;&lt;sha256 số điện thoại dạng 84901234567&gt;&quot;],
+    &quot;fbp&quot;: &quot;&lt;cookie _fbp&gt;&quot;,
+    &quot;fbc&quot;: &quot;&lt;cookie _fbc&gt;&quot;,
+    &quot;client_ip_address&quot;: &quot;&lt;IP&gt;&quot;,
+    &quot;client_user_agent&quot;: &quot;&lt;user agent&gt;&quot;
+  }
+}</code></pre></div>
+<p><strong>Quy tắc chống đếm đôi:</strong> Meta chỉ gộp hai sự kiện khi cùng <code>event_name</code> và cùng <code>event_id</code>, phân biệt hoa thường. <code>Lead</code> khác <code>lead</code>; <code>lead_123</code> khác <code>lead-123</code>. Trong Test Events, một cặp khớp đúng hiện một dòng ghi <strong>Deduplicated</strong>.</p>
+<p>Sự kiện cũ hơn 7 ngày sẽ bị từ chối. Lead xác nhận từ CRM (offline) cũng gửi qua CAPI với <code>action_source</code> phù hợp, vì Offline Conversions API cũ đã ngừng từ 14/05/2025.</p>
+<h2 id="meta-5-kiem-tra">5. Kiểm tra</h2>
+<ol><li>Events Manager → dataset → <strong>Test events</strong>, nhập URL trang có form, gửi thử.</li><li>Phải thấy đúng <strong>một</strong> dòng <code>Lead</code> mỗi lần gửi. Hai dòng là cài đôi; không có dòng nào là chưa nối đúng khoảnh khắc.</li><li>Meta Pixel Helper chỉ báo <strong>một</strong> pixel, đúng ID.</li><li>Sau 24–48 giờ: mở sự kiện Lead → View details → xem <strong>Event Match Quality</strong> (thang 1–10). Chỉ có Pixel thường 3–5 điểm; có CAPI kèm email, số điện thoại sẽ cao hơn.</li><li>Kiểm tra cả mục <strong>Previously detected</strong> trong tab Diagnostics, vì lỗi không tái phát sẽ tự biến mất khỏi mục Active.</li></ol>
+<h2 id="meta-6-cau-truc-chien-dich">6. Cấu trúc chiến dịch</h2>
+<p><strong>Mục tiêu chiến dịch:</strong> chọn <strong>Leads</strong> (đăng ký, nộp CV) hoặc <strong>Sales</strong> (mua gói), tối ưu theo sự kiện <code>Lead</code> hoặc <code>Purchase</code>. Không chọn Traffic hay Engagement khi mục tiêu thật là đăng ký.</p>
+<p><strong>Hai chiến dịch cùng đối tượng:</strong></p>
+<div class="table"><table><thead><tr><th>Chiến dịch</th><th>Ngân sách</th><th>Chứa gì</th></tr></thead><tbody><tr><td>Scaling (CBO)</td><td>Khoảng 80%</td><td>Chỉ các quảng cáo đã thắng</td></tr><tr><td>Testing (CBO)</td><td>Khoảng 20%</td><td>Concept mới, có ngân sách riêng để không bị quảng cáo cũ lấn át</td></tr></tbody></table></div>
+<p><strong>Nhắm đối tượng:</strong></p>
+<ul><li>Dùng <strong>Advantage+ audience</strong> hoặc nhắm rộng theo độ tuổi, khu vực. Không chồng nhiều sở thích.</li><li>Custom audience làm tín hiệu gợi ý: người truy cập web 180 ngày, người tương tác Fanpage, danh sách khách hàng.</li><li>Lookalike dựa trên khách tốt nhất (khách đã mua, lead được xác nhận), không dựa trên mọi lead.</li><li>Loại trừ người vừa chuyển đổi 7–14 ngày và khách hiện tại.</li><li>Quảng cáo tuyển dụng thuộc <strong>danh mục đặc biệt (Employment)</strong> ở một số thị trường, bị giới hạn nhắm theo tuổi, giới tính. Khi đăng tin tuyển dụng cụ thể, khai báo đúng danh mục để tránh bị từ chối.</li></ul>
+<p><strong>Nội dung quảng cáo:</strong></p>
+<ul><li>Mỗi nhóm quảng cáo 3–6 concept khác hẳn nhau (góc độ, thông điệp, định dạng), không phải các bản gần giống nhau.</li><li>Thử concept mới bằng ảnh tĩnh trước; chỉ làm video khi ảnh đã chứng minh hiệu quả.</li><li>Kích thước: 1:1 hoặc 4:5 cho feed, 9:16 cho Reels và Stories.</li><li>Kiểm tra các tính năng tự bật: Advantage+ creative enhancements, product browsing, placement Threads.</li></ul>
+<h2 id="meta-7-lead-form-tren-meta-instant-form">7. Lead Form trên Meta (Instant Form)</h2>
+<p>Lead form tiện nhưng dễ ra lead rác vì thông tin tự điền, người dùng quên mình đã đăng ký.</p>
+<ul><li>Chọn loại <strong>Higher intent</strong> (có bước xem lại), không chọn More volume.</li><li>Thêm 1–3 câu hỏi trắc nghiệm để lọc, từ dễ đến khó. Từ 4 câu trở lên tỷ lệ bỏ ngang tăng mạnh.</li><li>Với B2B, bắt buộc email công việc vì không tự điền được.</li><li>Màn hình cảm ơn nói rõ bước tiếp theo và thời gian liên hệ.</li><li>Đồng bộ lead về CRM ngay (qua tích hợp CRM hoặc Zapier), gọi trong vòng vài giờ.</li><li>Chọn giữa lead form và landing page: landing page chuyển đổi từ 5% trở lên thì dùng landing page; dưới khoảng 2% thì thử lead form.</li></ul>
+<h2 id="meta-8-danh-gia-va-tat-quang-cao">8. Đánh giá và tắt quảng cáo</h2>
+<ul><li>Ngày thứ 7: quảng cáo gần như không được Meta phân bổ tiền (dưới một nửa phần chia đều) thì tắt, vì Meta đã đánh giá thấp.</li><li>Chỉ đánh giá chất lượng khi chi tiêu đã đạt khoảng 3 lần CPA mục tiêu. Đã chi 3 lần mà 0 lead thì bỏ concept.</li><li>Có lead nhưng dưới 40% đạt chuẩn theo CRM: đổi góc độ, thêm câu chữ lọc đúng đối tượng.</li><li>Scale quảng cáo thắng bằng cách chuyển sang chiến dịch Scaling và tăng ngân sách khoảng 20% mỗi lần, cách nhau 3–5 ngày.</li></ul></section>
+<section class="tab" id="tiktok" data-label="TikTok"><h1>TikTok</h1>
+<p>TikTok hoạt động gần giống Meta: Pixel cài sớm trong <code>&lt;head&gt;</code>, sự kiện chuẩn bắn lúc gửi thành công, Events API để bù phần bị mất. Khác biệt lớn nhất nằm ở nội dung: video phải trông như nội dung TikTok thường, không như quảng cáo.</p>
+<h2 id="tiktok-1-tai-khoan">1. Tài khoản</h2>
+<ul class="check"><li><label><input type="checkbox"><span>Tạo TikTok <strong>Business Center</strong> cho công ty, tài khoản quảng cáo nằm trong đó.</span></label></li><li><label><input type="checkbox"><span>Múi giờ GMT+7, tiền tệ VND.</span></label></li><li><label><input type="checkbox"><span>Liên kết tài khoản TikTok của thương hiệu để chạy Spark Ads (quảng cáo từ bài đăng thật).</span></label></li><li><label><input type="checkbox"><span>Cấp quyền theo từng thành viên, bật xác thực hai lớp.</span></label></li></ul>
+<h2 id="tiktok-2-cai-pixel">2. Cài Pixel</h2>
+<ol><li>Ads Manager → Tools → <strong>Events Manager</strong> → Connect Data Source → Web → nhập tên miền → <strong>Manual Setup</strong>. Nếu đã có pixel thì dùng lại.</li><li>Trong GTM: Tags → New → dùng template chính thức <strong>TikTok Pixel</strong> trong Community Template Gallery, nhập Pixel ID, trigger <strong>All Pages</strong>.</li><li>Pixel phải tải sớm. TikTok báo lỗi “code not installed in header” khi script tải muộn, và sự kiện xếp hàng sẽ bị mất.</li><li>Bật <strong>Advanced Matching</strong> trong cài đặt pixel.</li></ol>
+<h2 id="tiktok-3-ban-su-kien">3. Bắn sự kiện</h2>
+<div class="table"><table><thead><tr><th>Hành động</th><th>Sự kiện TikTok</th></tr></thead><tbody><tr><td>Gửi form, nộp CV, đăng ký sự kiện</td><td><code>SubmitForm</code> (TikTok báo cáo là Lead) hoặc <code>Lead</code></td></tr><tr><td>Tạo tài khoản</td><td><code>CompleteRegistration</code></td></tr><tr><td>Thanh toán</td><td><code>CompletePayment</code></td></tr><tr><td>Xem trang quan trọng (phụ)</td><td><code>ViewContent</code></td></tr></tbody></table></div>
+<p>Tag Custom HTML, trigger <code>CE - generate_lead</code>:</p>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="html">&lt;script&gt;
+  ttq.identify({
+    email: {{DLV - user_data.email}},          // TikTok tự mã hóa SHA-256
+    phone_number: {{DLV - user_data.phone_number}}
+  });
+  ttq.track(&#x27;SubmitForm&#x27;, {}, { event_id: {{DLV - event_id}} });
+&lt;/script&gt;</code></pre></div>
+<p>Gõ tên sự kiện chính xác từng ký tự. Sai chính tả hay dùng tên cũ thì TikTok không ghi nhận mà cũng không báo lỗi.</p>
+<h2 id="tiktok-4-events-api">4. Events API</h2>
+<ul><li>Tương tự Meta CAPI: gửi cùng sự kiện từ server, kèm email, số điện thoại đã mã hóa.</li><li>Pixel và Events API phải dùng chung <code>event_id</code> để TikTok gộp, không đếm đôi.</li><li>Cách làm: tích hợp sẵn của nền tảng (Shopify, WooCommerce), server-side GTM, hoặc dev gọi API. Access token tạo trong Events Manager → Settings.</li></ul>
+<h2 id="tiktok-5-kiem-tra">5. Kiểm tra</h2>
+<ol><li>Cài tiện ích Chrome <strong>TikTok Pixel Helper</strong>, mở trang, xem pixel đúng ID và sự kiện.</li><li>Events Manager → pixel → <strong>Test Events</strong>, gửi form thử, thấy đúng một sự kiện <code>SubmitForm</code>.</li><li>DevTools → Network: có request tới <code>analytics.tiktok.com</code> mang sự kiện.</li><li>Sau vài ngày: tab Diagnostics của pixel không còn cảnh báo.</li></ol>
+<h2 id="tiktok-6-cau-truc-chien-dich">6. Cấu trúc chiến dịch</h2>
+<ul><li><strong>Mục tiêu:</strong> Lead generation (tối ưu theo sự kiện web), hoặc Website conversions. Dùng Instant Form của TikTok khi landing page chậm hoặc chuyển đổi thấp.</li><li><strong>Nhắm:</strong> rộng, chỉ định khu vực, độ tuổi, ngôn ngữ. Thuật toán tự tìm người xem theo nội dung video.</li><li><strong>Giá thầu:</strong> bắt đầu Maximum Delivery, chuyển sang Cost Cap khi đã có dữ liệu chuyển đổi ổn định.</li><li><strong>Ngân sách:</strong> đủ để mỗi nhóm quảng cáo có chuyển đổi hàng ngày; quá ít thì nhóm không thoát được giai đoạn học.</li><li><strong>Spark Ads:</strong> chạy quảng cáo từ video thật của kênh thương hiệu hoặc creator, giữ được lượt thích, bình luận, và trông tự nhiên hơn.</li></ul>
+<h2 id="tiktok-7-video">7. Video</h2>
+<ul><li>Khung 9:16, độ phân giải tối thiểu 720×1280, dài 15–34 giây.</li><li><strong>3 giây đầu</strong> quyết định: câu hỏi, cảnh gây tò mò, hoặc nói thẳng lợi ích.</li><li>Người thật nói trước camera, quay điện thoại, có phụ đề. Tránh logo lớn và cảnh quá bóng bẩy.</li><li>Giữ vùng an toàn: không đặt chữ ở mép phải và phần đáy, nơi có nút và caption của TikTok.</li><li>Làm mới video thường xuyên, vì quảng cáo TikTok mỏi nhanh hơn Meta. Khi CTR giảm dần qua nhiều ngày, thay câu mở đầu trước.</li></ul></section>
+<section class="tab" id="linkedin" data-label="LinkedIn"><h1>LinkedIn</h1>
+<p>LinkedIn là kênh chính xác nhất để tiếp cận HR và chủ doanh nghiệp, nhưng cũng đắt nhất. Hai lỗi LinkedIn hay gặp: conversion chưa gắn với chiến dịch nên không ghi nhận, và để Audience Expansion tự bật làm tiền chảy ra ngoài đối tượng.</p>
+<h2 id="linkedin-1-tai-khoan">1. Tài khoản</h2>
+<ul class="check"><li><label><input type="checkbox"><span>Tạo Campaign Manager gắn với <strong>LinkedIn Page của công ty</strong>.</span></label></li><li><label><input type="checkbox"><span>Tiền tệ chọn khi tạo, không đổi được sau này.</span></label></li><li><label><input type="checkbox"><span>Cấp quyền Account Manager trở lên cho người cần tạo tag và conversion.</span></label></li><li><label><input type="checkbox"><span>Tạo sẵn <strong>mọi tệp retarget</strong> trước khi chạy: người truy cập web, người xem video, người mở Lead Gen Form, người xem Company Page. LinkedIn chỉ thu thập từ lúc tạo tệp, không lấy lại dữ liệu cũ.</span></label></li></ul>
+<h2 id="linkedin-2-cai-insight-tag">2. Cài Insight Tag</h2>
+<ol><li>Campaign Manager → <strong>Data</strong> (tài khoản cũ là <strong>Analyze</strong>) → Signals Manager → Insight Tag → chọn “I will use a tag manager” để lấy <strong>Partner ID</strong>.</li><li>Trong GTM: Tags → New → template <strong>LinkedIn Insight</strong> trong Community Template Gallery, nhập Partner ID, trigger <strong>All Pages</strong>.</li><li>Tag phải chạy trên mọi trang. Chỉ cài ở landing page thì retarget và conversion theo trang sẽ thiếu.</li><li>Trạng thái <strong>Active</strong> có thể mất đến 24 giờ mới hiện.</li></ol>
+<h2 id="linkedin-3-tao-conversion">3. Tạo conversion</h2>
+<ol><li>Data (hoặc Analyze) → <strong>Conversion tracking</strong> → Create conversion. Đặt tên, loại <strong>Lead</strong>.</li><li>Chọn cách ghi nhận. Ưu tiên <strong>event-specific</strong>, bắn bằng tag trong GTM theo trigger <code>CE - generate_lead</code>:</li></ol>
+<div class="code"><button type="button" class="copy">Sao chép</button><pre><code data-lang="html">&lt;script&gt;
+  window.lintrk(&#x27;track&#x27;, {
+    conversion_id: 1234567,              // ID của conversion vừa tạo
+    event_id: {{DLV - event_id}}         // dùng chung nếu chạy thêm LinkedIn CAPI
+  });
+&lt;/script&gt;</code></pre></div>
+<ol start="3"><li>Nếu dùng quy tắc theo URL trang cảm ơn: chọn <strong>contains</strong> với đoạn cố định như <code>/cam-on</code>. Không dùng <strong>Exact match</strong>, vì LinkedIn tự thêm tham số <code>li_fat_id</code> vào URL nên exact match không bao giờ khớp.</li><li><strong>Bước hay bị quên nhất:</strong> ở bước cuối, tích chọn các chiến dịch áp dụng conversion này. Conversion chưa gắn chiến dịch thì không ghi nhận gì.</li><li>LinkedIn CAPI: không tự gộp sự kiện. Tạo một conversion rule cho mỗi nguồn (Insight Tag và CAPI) và gửi cùng <code>eventId</code> từ cả hai để LinkedIn bỏ bản trùng.</li></ol>
+<h2 id="linkedin-4-kiem-tra">4. Kiểm tra</h2>
+<ol><li>DevTools → Network trên mọi trang: có request tới <code>snap.licdn.com</code> và <code>px.ads.linkedin.com</code>.</li><li>Gửi form thử: có request mang <code>conversion_id</code> đúng.</li><li>Conversion tracking: rule hiện số chiến dịch đã gắn lớn hơn 0.</li><li>Không có hai rule trùng nhau (ví dụ một rule URL “contains /cam-on” và một rule event cho cùng form).</li></ol>
+<h2 id="linkedin-5-nham-doi-tuong-b2b">5. Nhắm đối tượng B2B</h2>
+<div class="table"><table><thead><tr><th>Quy tắc</th><th>Chi tiết</th></tr></thead><tbody><tr><td>Kích thước tệp lạnh</td><td>50.000–300.000 thành viên; tối thiểu khoảng 15.000 mỗi chiến dịch</td></tr><tr><td>Kích thước tệp retarget</td><td>Khoảng 1.000–5.000 mỗi nhóm; dưới 300 không chạy được</td></tr><tr><td>Lọc theo</td><td><strong>Job function + Seniority</strong> (rộng hơn, rẻ hơn) thay vì Job title. Hai cách này không dùng chung được</td></tr><tr><td>Quy mô công ty</td><td>Tách theo số nhân viên (ví dụ SME và doanh nghiệp lớn), không theo doanh thu</td></tr><tr><td>Audience Expansion</td><td><strong>Tắt</strong></td></tr><tr><td>LinkedIn Audience Network</td><td><strong>Tắt</strong> khi chạy lead B2B</td></tr><tr><td>Loại trừ</td><td>Người đã chuyển đổi, nhân viên công ty mình, đối thủ</td></tr></tbody></table></div>
+<p>Với tiếp cận HR doanh nghiệp: Job function <strong>Human Resources</strong> + Seniority <strong>Manager, Director, VP, CXO, Owner</strong>, lọc thêm quy mô công ty và khu vực. Tuần đầu xem báo cáo Demographics và loại trừ chức danh không phù hợp.</p>
+<h2 id="linkedin-6-dinh-dang-va-gia-thau">6. Định dạng và giá thầu</h2>
+<p><strong>Định dạng:</strong></p>
+<ul><li><strong>Lead Gen Form:</strong> tự điền từ hồ sơ LinkedIn, tỷ lệ chuyển đổi cao. Đồng bộ về CRM ngay.</li><li><strong>Document Ads:</strong> cho xem trước vài trang báo cáo, để lại thông tin để đọc tiếp. Hợp với whitepaper, báo cáo thị trường tuyển dụng.</li><li><strong>Thought Leader Ads:</strong> quảng cáo từ bài đăng cá nhân của lãnh đạo, thường tương tác tốt hơn bài từ Company Page.</li><li>Mỗi chiến dịch ít nhất 4 quảng cáo đang chạy; làm mới sau tối đa 3 tháng.</li></ul>
+<p><strong>Giá thầu:</strong></p>
+<ol><li>Tuần 1: để tự động (Maximum delivery) để lấy dữ liệu CPC. Không chỉnh.</li><li>Từ tuần 2: chuyển sang Manual CPC, đặt thấp hơn CPC trung bình tuần 1 khoảng 20%.</li><li>Ngoại lệ: tệp retarget nhỏ giữ tự động, vì đặt tay dễ không tiêu hết ngân sách.</li><li>Ngày quảng cáo của LinkedIn reset lúc 0h UTC, tức 7h sáng giờ Việt Nam.</li></ol>
+<h2 id="linkedin-7-scale">7. Scale</h2>
+<p>Scale theo <strong>mức phủ tệp</strong> (số người đã tiếp cận ÷ kích thước tệp trong 30 ngày), không theo số tiền:</p>
+<div class="table"><table><thead><tr><th>Mức phủ 30 ngày</th><th>Làm gì</th></tr></thead><tbody><tr><td>Dưới 25%</td><td>Còn chỗ, tăng ngân sách</td></tr><tr><td>25–35%</td><td>Giữ nguyên</td></tr><tr><td>Từ 35%</td><td>Đã bão hòa, mở tệp mới thay vì tăng tiền</td></tr></tbody></table></div>
+<p>Chi tiêu tăng mà tiếp cận không tăng (tần suất leo thang) nghĩa là đang trả tiền cho cùng một nhóm người. Sửa nội dung trước khi thêm tiền.</p></section>
+<section class="tab" id="thuat-ngu" data-label="Từ điển thuật ngữ"><h1>Từ điển thuật ngữ</h1>
+<p>Các từ tiếng Anh và viết tắt xuất hiện trong tài liệu, xếp theo nhóm. Dùng ô tìm kiếm phía trên để tra nhanh một từ.</p>
+<h2 id="thuat-ngu-chi-so-do-luong">Chỉ số đo lường</h2>
+<div class="table"><table><thead><tr><th>Thuật ngữ</th><th>Viết đầy đủ</th><th>Nghĩa và cách hiểu</th></tr></thead><tbody><tr><td>Impression</td><td>Impression</td><td>Lượt hiển thị. Một lần quảng cáo xuất hiện trên màn hình; một người có thể tạo nhiều lượt</td></tr><tr><td>Reach</td><td>Reach</td><td>Số người khác nhau đã thấy quảng cáo</td></tr><tr><td>Frequency</td><td>Frequency</td><td>Tần suất: trung bình mỗi người thấy quảng cáo bao nhiêu lần (Impression ÷ Reach)</td></tr><tr><td>CPM</td><td>Cost Per Mille</td><td>Giá cho 1.000 lượt hiển thị</td></tr><tr><td>CTR</td><td>Click-Through Rate</td><td>Tỷ lệ click = Click ÷ Hiển thị</td></tr><tr><td>CPC</td><td>Cost Per Click</td><td>Giá mỗi lượt click</td></tr><tr><td>CVR</td><td>Conversion Rate</td><td>Tỷ lệ chuyển đổi = Chuyển đổi ÷ Click</td></tr><tr><td>CPA</td><td>Cost Per Acquisition / Action</td><td>Giá mỗi chuyển đổi = Tổng chi ÷ Số chuyển đổi</td></tr><tr><td>CPL</td><td>Cost Per Lead</td><td>Giá mỗi lead (một dạng CPA khi mục tiêu là lead)</td></tr><tr><td>TCPL</td><td>Target Cost Per Lead</td><td>CPL mục tiêu, dùng làm mốc để quyết định giữ hay tắt quảng cáo</td></tr><tr><td>ROAS</td><td>Return On Ad Spend</td><td>Doanh thu thu về trên mỗi đồng quảng cáo = Doanh thu ÷ Chi phí</td></tr><tr><td>CAC</td><td>Customer Acquisition Cost</td><td>Chi phí để có một khách hàng thật, tính trên toàn bộ kênh</td></tr><tr><td>LTV</td><td>Lifetime Value</td><td>Tổng giá trị một khách mang lại trong suốt thời gian dùng dịch vụ</td></tr><tr><td>KPI</td><td>Key Performance Indicator</td><td>Chỉ số chính để đánh giá chiến dịch thắng hay thua</td></tr><tr><td>EMQ</td><td>Event Match Quality</td><td>Điểm 1–10 Meta chấm mức khớp người dùng của một sự kiện</td></tr><tr><td>Penetration</td><td>Audience penetration</td><td>Mức phủ tệp: số người đã tiếp cận ÷ kích thước tệp (dùng trên LinkedIn)</td></tr></tbody></table></div>
+<h2 id="thuat-ngu-tracking-va-do-luong">Tracking và đo lường</h2>
+<div class="table"><table><thead><tr><th>Thuật ngữ</th><th>Viết đầy đủ</th><th>Nghĩa và cách hiểu</th></tr></thead><tbody><tr><td>Tracking</td><td>Conversion tracking</td><td>Gắn mã đo để biết quảng cáo nào tạo ra chuyển đổi</td></tr><tr><td>Conversion</td><td>Conversion</td><td>Chuyển đổi: hành động mong muốn như nộp CV, đăng ký, mua gói</td></tr><tr><td>Lead</td><td>Lead</td><td>Khách tiềm năng đã để lại thông tin liên hệ</td></tr><tr><td>Key event</td><td>Key event</td><td>Sự kiện được GA4 đánh dấu là chuyển đổi quan trọng</td></tr><tr><td>Primary / Secondary</td><td>Primary / Secondary conversion</td><td>Chuyển đổi chính (dùng để tối ưu giá thầu) / phụ (chỉ để quan sát)</td></tr><tr><td>GTM</td><td>Google Tag Manager</td><td>Công cụ quản lý mọi mã tracking ở một chỗ, không cần sửa code web</td></tr><tr><td>Container</td><td>GTM container</td><td>Một “hộp” GTM chứa toàn bộ tag của một website</td></tr><tr><td>Tag</td><td>Tag</td><td>Đoạn mã gửi dữ liệu tới một nền tảng (GA4, Meta, Google Ads…)</td></tr><tr><td>Trigger</td><td>Trigger</td><td>Điều kiện để tag chạy, ví dụ khi có sự kiện <code>generate_lead</code></td></tr><tr><td>Variable / DLV</td><td>Data Layer Variable</td><td>Biến đọc giá trị từ dataLayer, ví dụ tên form, event_id</td></tr><tr><td>CE</td><td>Custom Event</td><td>Loại trigger chạy khi dataLayer đẩy ra một sự kiện có tên cụ thể</td></tr><tr><td>dataLayer</td><td>Data Layer</td><td>Nơi website “báo” sự kiện cho GTM bằng lệnh <code>dataLayer.push</code></td></tr><tr><td>GA4</td><td>Google Analytics 4</td><td>Công cụ đo hành vi người dùng và chuyển đổi của Google</td></tr><tr><td>Measurement ID</td><td>Measurement ID</td><td>Mã GA4 dạng <code>G-XXXXXXX</code></td></tr><tr><td>DebugView</td><td>DebugView</td><td>Màn hình GA4 xem sự kiện về theo thời gian thực khi test</td></tr><tr><td>Preview / Tag Assistant</td><td>Preview mode</td><td>Chế độ chạy thử GTM, xem tag nào bắn</td></tr><tr><td>Pixel</td><td>Pixel</td><td>Mã theo dõi của nền tảng quảng cáo đặt trên website (Meta Pixel, TikTok Pixel)</td></tr><tr><td>Dataset</td><td>Dataset</td><td>Tên mới của Pixel trong Meta Events Manager; Dataset ID = Pixel ID</td></tr><tr><td>Insight Tag</td><td>LinkedIn Insight Tag</td><td>Mã theo dõi của LinkedIn</td></tr><tr><td>Partner ID</td><td>Partner ID</td><td>Mã định danh Insight Tag của LinkedIn</td></tr><tr><td>CAPI</td><td>Conversions API</td><td>Gửi chuyển đổi từ server tới nền tảng, không phụ thuộc trình duyệt</td></tr><tr><td>Events API</td><td>TikTok Events API</td><td>Phiên bản CAPI của TikTok</td></tr><tr><td>sGTM</td><td>Server-side Google Tag Manager</td><td>GTM chạy trên server để gửi dữ liệu thay trình duyệt</td></tr><tr><td>Browser-side / Server-side</td><td>Browser-side / Server-side tracking</td><td>Gửi dữ liệu từ trình duyệt người dùng / từ máy chủ</td></tr><tr><td>event_id</td><td>Event ID</td><td>Mã duy nhất của một sự kiện, dùng chung giữa Pixel và CAPI để chống đếm đôi</td></tr><tr><td>Deduplication</td><td>Deduplication</td><td>Chống đếm đôi: nền tảng gộp hai sự kiện trùng thành một</td></tr><tr><td>Enhanced Conversions</td><td>Enhanced Conversions</td><td>Google Ads nhận thêm email, số điện thoại đã mã hóa để khớp chuyển đổi</td></tr><tr><td>Advanced Matching</td><td>Advanced Matching</td><td>Tính năng tương tự Enhanced Conversions của Meta và TikTok</td></tr><tr><td>SHA-256</td><td>Secure Hash Algorithm 256-bit</td><td>Cách mã hóa một chiều email, số điện thoại trước khi gửi đi</td></tr><tr><td>E.164</td><td>E.164</td><td>Định dạng số điện thoại quốc tế, ví dụ <code>+84901234567</code></td></tr><tr><td>Conversion Linker</td><td>Conversion Linker</td><td>Tag GTM lưu gclid vào cookie để Google Ads ghi nhận chuyển đổi</td></tr><tr><td>Auto-tagging</td><td>Auto-tagging</td><td>Google Ads tự gắn gclid vào link quảng cáo</td></tr><tr><td>gclid</td><td>Google Click ID</td><td>Mã click của Google Ads gắn trên URL</td></tr><tr><td>fbclid / _fbc / _fbp</td><td>Facebook Click ID / cookies</td><td>Mã click và cookie Meta dùng để nối chuyển đổi với quảng cáo</td></tr><tr><td>li_fat_id</td><td>LinkedIn First-party Ad Tracking ID</td><td>Tham số LinkedIn tự thêm vào URL landing</td></tr><tr><td>UTM</td><td>Urchin Tracking Module</td><td>Bộ tham số gắn vào link để biết traffic đến từ đâu</td></tr><tr><td>Offline conversion</td><td>Offline conversion import</td><td>Đẩy kết quả từ CRM (lead hợp lệ, ký hợp đồng) ngược về nền tảng</td></tr><tr><td>CRM</td><td>Customer Relationship Management</td><td>Hệ thống quản lý khách hàng và lead (HubSpot, Salesforce…)</td></tr><tr><td>Attribution</td><td>Attribution</td><td>Cách phân bổ công lao chuyển đổi cho từng quảng cáo, từng kênh</td></tr><tr><td>Attribution window</td><td>Attribution window</td><td>Khoảng thời gian sau click được tính công, ví dụ Meta 7 ngày, Google 30 ngày</td></tr><tr><td>Cross-domain</td><td>Cross-domain tracking</td><td>Đo liền mạch khi người dùng đi qua nhiều tên miền</td></tr><tr><td>Consent Mode</td><td>Google Consent Mode v2</td><td>Cơ chế điều chỉnh tag theo việc người dùng đồng ý cookie</td></tr><tr><td>ITP</td><td>Intelligent Tracking Prevention</td><td>Cơ chế chặn theo dõi của Safari, làm cookie quảng cáo hết hạn sớm</td></tr><tr><td>Ad blocker</td><td>Ad blocker</td><td>Tiện ích chặn quảng cáo, đồng thời chặn luôn nhiều tag tracking</td></tr></tbody></table></div>
+<h2 id="thuat-ngu-cai-dat-chien-dich">Cài đặt chiến dịch</h2>
+<div class="table"><table><thead><tr><th>Thuật ngữ</th><th>Viết đầy đủ</th><th>Nghĩa và cách hiểu</th></tr></thead><tbody><tr><td>Campaign</td><td>Campaign</td><td>Chiến dịch: cấp cao nhất, chọn mục tiêu và (thường) ngân sách</td></tr><tr><td>Ad set / Ad group</td><td>Ad set / Ad group</td><td>Nhóm quảng cáo: chọn đối tượng, vị trí, từ khóa</td></tr><tr><td>Ad / Creative</td><td>Ad / Creative</td><td>Quảng cáo / nội dung quảng cáo (hình, video, chữ)</td></tr><tr><td>Objective</td><td>Campaign objective</td><td>Mục tiêu chiến dịch, ví dụ Leads, Sales, Traffic</td></tr><tr><td>CBO</td><td>Campaign Budget Optimization</td><td>Meta tự chia ngân sách giữa các nhóm trong chiến dịch</td></tr><tr><td>ABO</td><td>Ad set Budget Optimization</td><td>Đặt ngân sách riêng cho từng nhóm quảng cáo</td></tr><tr><td>Learning phase</td><td>Learning phase</td><td>Giai đoạn học, khoảng 7 ngày đầu, kết quả dao động mạnh</td></tr><tr><td>Placement</td><td>Placement</td><td>Vị trí hiển thị: Feed, Reels, Stories, Threads…</td></tr><tr><td>Advantage+</td><td>Meta Advantage+</td><td>Bộ tính năng tự động của Meta (đối tượng, nội dung, vị trí)</td></tr><tr><td>Expert mode / Smart mode</td><td>Google Ads modes</td><td>Chế độ đầy đủ tùy chỉnh / chế độ đơn giản của Google Ads</td></tr><tr><td>Search</td><td>Google Search campaign</td><td>Quảng cáo trên kết quả tìm kiếm Google</td></tr><tr><td>PMax</td><td>Performance Max</td><td>Chiến dịch Google chạy trên mọi kênh (Search, YouTube, Display, Gmail…)</td></tr><tr><td>Demand Gen</td><td>Demand Generation</td><td>Chiến dịch Google tạo nhu cầu trên YouTube, Gmail, Discover</td></tr><tr><td>Display Network</td><td>Google Display Network</td><td>Mạng hiển thị banner trên các website đối tác của Google</td></tr><tr><td>Asset group</td><td>Asset group</td><td>Bộ hình, video, tiêu đề, mô tả dùng cho PMax</td></tr><tr><td>RSA</td><td>Responsive Search Ad</td><td>Quảng cáo tìm kiếm tự ghép tối đa 15 tiêu đề và 4 mô tả</td></tr><tr><td>Sitelink / Callout / Snippet</td><td>Ad assets</td><td>Phần mở rộng quảng cáo: link phụ, câu ngắn nổi bật, danh sách đặc điểm</td></tr><tr><td>Final URL</td><td>Final URL</td><td>Link trang đích của quảng cáo</td></tr><tr><td>Keyword</td><td>Keyword</td><td>Từ khóa người dùng tìm kiếm</td></tr><tr><td>Match type</td><td>Broad / Phrase / Exact match</td><td>Kiểu khớp từ khóa: rộng / cụm từ / chính xác</td></tr><tr><td>Negative keyword</td><td>Negative keyword</td><td>Từ khóa phủ định, chặn quảng cáo hiện khi người dùng tìm từ đó</td></tr><tr><td>Search terms</td><td>Search terms report</td><td>Báo cáo những cụm từ người dùng thật sự đã tìm</td></tr><tr><td>Brand / Non-brand</td><td>Brand / Non-brand</td><td>Từ khóa chứa tên thương hiệu / không chứa</td></tr><tr><td>Lead Form / Instant Form</td><td>Lead Gen Form</td><td>Form điền ngay trong nền tảng, không cần vào website</td></tr><tr><td>Higher intent</td><td>Higher intent form</td><td>Loại Lead Form Meta có bước xem lại, cho lead chất lượng hơn</td></tr><tr><td>Spark Ads</td><td>TikTok Spark Ads</td><td>Quảng cáo chạy từ bài đăng TikTok thật của thương hiệu hoặc creator</td></tr><tr><td>Document Ads</td><td>LinkedIn Document Ads</td><td>Quảng cáo cho xem trước tài liệu, để lại thông tin để đọc tiếp</td></tr><tr><td>Thought Leader Ads</td><td>Thought Leader Ads</td><td>Quảng cáo từ bài đăng cá nhân của lãnh đạo trên LinkedIn</td></tr><tr><td>Business Portfolio / BM</td><td>Meta Business Manager</td><td>Nơi quản lý tài khoản quảng cáo, Fanpage, Pixel của công ty</td></tr><tr><td>Business Center</td><td>TikTok Business Center</td><td>Phiên bản Business Manager của TikTok</td></tr><tr><td>Campaign Manager</td><td>LinkedIn Campaign Manager</td><td>Nơi tạo và quản lý quảng cáo LinkedIn</td></tr><tr><td>Events Manager</td><td>Events Manager</td><td>Nơi quản lý Pixel, sự kiện và CAPI trên Meta hoặc TikTok</td></tr></tbody></table></div>
+<h2 id="thuat-ngu-doi-tuong-va-nham-chon">Đối tượng và nhắm chọn</h2>
+<div class="table"><table><thead><tr><th>Thuật ngữ</th><th>Viết đầy đủ</th><th>Nghĩa và cách hiểu</th></tr></thead><tbody><tr><td>Targeting</td><td>Targeting</td><td>Nhắm chọn: chọn ai được thấy quảng cáo</td></tr><tr><td>Broad targeting</td><td>Broad targeting</td><td>Nhắm rộng, chỉ giới hạn tuổi, khu vực, để thuật toán tự tìm người</td></tr><tr><td>Custom audience</td><td>Custom audience</td><td>Tệp tự tạo: người truy cập web, danh sách khách, người tương tác</td></tr><tr><td>Lookalike</td><td>Lookalike audience</td><td>Tệp người giống với tệp khách hàng gốc</td></tr><tr><td>Customer Match</td><td>Customer Match</td><td>Tải danh sách email, số điện thoại khách lên Google để nhắm</td></tr><tr><td>Audience signal</td><td>Audience signal</td><td>Gợi ý đối tượng cho PMax; chỉ là gợi ý, không phải giới hạn</td></tr><tr><td>Retargeting / Remarketing</td><td>Retargeting</td><td>Quảng cáo lại cho người đã tương tác hoặc ghé web</td></tr><tr><td>Exclusion</td><td>Audience exclusion</td><td>Loại trừ một tệp khỏi quảng cáo, ví dụ người vừa chuyển đổi</td></tr><tr><td>Audience Expansion</td><td>LinkedIn Audience Expansion</td><td>LinkedIn tự mở rộng tệp ra ngoài tiêu chí đã chọn</td></tr><tr><td>Audience Network</td><td>Audience Network</td><td>Mạng hiển thị trên ứng dụng, website đối tác của Meta hoặc LinkedIn</td></tr><tr><td>Job function / Seniority</td><td>Job function / Seniority</td><td>Phòng ban / cấp bậc của người dùng LinkedIn</td></tr><tr><td>ABM</td><td>Account-Based Marketing</td><td>Nhắm vào danh sách công ty cụ thể</td></tr><tr><td>ICP</td><td>Ideal Customer Profile</td><td>Chân dung khách hàng lý tưởng</td></tr><tr><td>B2B / B2C</td><td>Business-to-Business / Business-to-Consumer</td><td>Bán cho doanh nghiệp / bán cho người dùng cá nhân</td></tr><tr><td>Special Ad Category</td><td>Special Ad Category (Employment)</td><td>Danh mục quảng cáo đặc biệt của Meta, gồm tuyển dụng, bị giới hạn nhắm chọn</td></tr></tbody></table></div>
+<h2 id="thuat-ngu-gia-thau-va-toi-uu">Giá thầu và tối ưu</h2>
+<div class="table"><table><thead><tr><th>Thuật ngữ</th><th>Viết đầy đủ</th><th>Nghĩa và cách hiểu</th></tr></thead><tbody><tr><td>Bid / Bidding</td><td>Bidding strategy</td><td>Chiến lược đặt giá thầu</td></tr><tr><td>Smart Bidding</td><td>Smart Bidding</td><td>Nhóm giá thầu tự động theo chuyển đổi của Google Ads</td></tr><tr><td>Maximize Conversions</td><td>Maximize Conversions</td><td>Tự đặt giá để có nhiều chuyển đổi nhất trong ngân sách</td></tr><tr><td>Maximize Clicks</td><td>Maximize Clicks</td><td>Tự đặt giá để có nhiều click nhất</td></tr><tr><td>tCPA</td><td>Target CPA</td><td>Giá thầu nhắm một mức CPA cụ thể</td></tr><tr><td>tROAS</td><td>Target ROAS</td><td>Giá thầu nhắm một mức ROAS cụ thể</td></tr><tr><td>Cost Cap</td><td>Cost Cap</td><td>Meta, TikTok giữ CPA trung bình quanh mức đặt</td></tr><tr><td>Maximum Delivery</td><td>Maximum Delivery</td><td>TikTok, LinkedIn tiêu hết ngân sách để có nhiều kết quả nhất</td></tr><tr><td>Manual CPC</td><td>Manual CPC</td><td>Tự đặt giá mỗi click</td></tr><tr><td>Scale</td><td>Scaling</td><td>Tăng ngân sách cho quảng cáo đang hiệu quả</td></tr><tr><td>Creative fatigue</td><td>Creative fatigue</td><td>Quảng cáo “mỏi”: người xem đã thấy nhiều, CTR giảm</td></tr><tr><td>Concept</td><td>Creative concept</td><td>Ý tưởng quảng cáo khác biệt về góc độ, thông điệp, định dạng</td></tr><tr><td>Hook</td><td>Hook</td><td>Câu hoặc cảnh mở đầu giữ người xem trong 3 giây đầu</td></tr><tr><td>A/B test</td><td>A/B test</td><td>Thử hai phiên bản để xem phiên bản nào tốt hơn</td></tr></tbody></table></div>
+<h2 id="thuat-ngu-noi-dung-va-trang-dich">Nội dung và trang đích</h2>
+<div class="table"><table><thead><tr><th>Thuật ngữ</th><th>Viết đầy đủ</th><th>Nghĩa và cách hiểu</th></tr></thead><tbody><tr><td>CTA</td><td>Call To Action</td><td>Lời kêu gọi hành động, ví dụ “Nộp CV ngay”</td></tr><tr><td>Landing page</td><td>Landing page</td><td>Trang đích người dùng đến sau khi click quảng cáo</td></tr><tr><td>PAS</td><td>Problem – Agitate – Solve</td><td>Công thức viết: vấn đề, khoét sâu nỗi đau, giải pháp</td></tr><tr><td>BAB</td><td>Before – After – Bridge</td><td>Công thức viết: trước, sau, cầu nối là sản phẩm</td></tr><tr><td>Social proof</td><td>Social proof</td><td>Bằng chứng xã hội: số người dùng, logo đối tác, lời chứng thực</td></tr><tr><td>Native</td><td>Native content</td><td>Nội dung trông tự nhiên như bài đăng thường, không giống quảng cáo</td></tr><tr><td>UGC</td><td>User-Generated Content</td><td>Nội dung do người dùng hoặc creator tự quay</td></tr><tr><td>Safe zone</td><td>Safe zone</td><td>Vùng an toàn trên video, không bị nút và caption của nền tảng che</td></tr><tr><td>Funnel</td><td>Marketing funnel</td><td>Phễu: Nhận diện → Cân nhắc → Chuyển đổi</td></tr><tr><td>TOF / MOF / BOF</td><td>Top / Middle / Bottom of Funnel</td><td>Đầu phễu / giữa phễu / cuối phễu</td></tr><tr><td>Gen Z</td><td>Generation Z</td><td>Thế hệ sinh khoảng 1997–2012</td></tr></tbody></table></div></section>
+<div class="pager" id="pager"></div>
+<p class="footer">Tích vào các ô checklist để đánh dấu đã làm. Trình duyệt sẽ nhớ dấu tích trên máy này. Các tỷ lệ và ngưỡng trong tài liệu chỉ là định hướng, cần kiểm chứng trên tài khoản thật.</p>
+</main>
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var items=[].slice.call(document.querySelectorAll('.nav-item'));
+  var title=document.getElementById('tab-title');
+  var pager=document.getElementById('pager');
+  var KEY='ads-guide-checks-v1';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+
+  function tabOf(hash){
+    var id=(hash||'').replace('#','');
+    if(!id) return tabs[0];
+    var el=document.getElementById(id);
+    if(!el) return tabs[0];
+    return el.classList.contains('tab')?el:(el.closest('.tab')||tabs[0]);
+  }
+  function show(hash,scroll){
+    var t=tabOf(hash),i=tabs.indexOf(t);
+    tabs.forEach(function(x){x.classList.toggle('show',x===t)});
+    items.forEach(function(x,j){x.classList.toggle('active',j===i)});
+    title.textContent=t.dataset.label;
+    document.title=t.dataset.label+' · Hướng dẫn set ads và tracking';
+    var prev=tabs[i-1],next=tabs[i+1],h='';
+    h+=prev?'<a href="#'+prev.id+'"><small>← Trước</small>'+prev.dataset.label+'</a>':'<span style="flex:1"></span>';
+    h+=next?'<a class="next" href="#'+next.id+'"><small>Tiếp →</small>'+next.dataset.label+'</a>':'<span style="flex:1"></span>';
+    pager.innerHTML=h;
+    if(scroll){
+      var id=(hash||'').replace('#','');
+      var el=id&&document.getElementById(id);
+      if(el&&!el.classList.contains('tab')) el.scrollIntoView(); else window.scrollTo(0,0);
+    }
+    document.body.classList.remove('nav-open');
+  }
+  window.addEventListener('hashchange',function(){show(location.hash,true)});
+  show(location.hash,true);
+
+  // checklists
+  var boxes=[].slice.call(document.querySelectorAll('ul.check input'));
+  boxes.forEach(function(b,i){
+    var k=b.closest('.tab').id+':'+i;b.dataset.k=k;
+    if(saved[k]){b.checked=true;b.closest('li').classList.add('done')}
+    b.addEventListener('change',function(){
+      b.closest('li').classList.toggle('done',b.checked);
+      if(b.checked) saved[k]=1; else delete saved[k];
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      pill();
+    });
+  });
+  function pill(){
+    var d=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('pill').textContent='Checklist: '+d+'/'+boxes.length;
+  }
+  pill();
+
+  // copy code
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var txt=btn.nextElementSibling.innerText;
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){
+        btn.textContent='Đã chép';setTimeout(function(){btn.textContent='Sao chép'},1500);
+      },function(){btn.textContent='Chép thủ công';});
+    });
+  });
+
+  // current heading in toc
+  var heads=[].slice.call(document.querySelectorAll('.tab h2'));
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        document.querySelectorAll('.nav-toc a').forEach(function(a){a.classList.toggle('here',a.getAttribute('href')==='#'+e.target.id)});
+      }
+    });
+  },{rootMargin:'-80px 0px -70% 0px'});
+  heads.forEach(function(h){io.observe(h)});
+
+  // search
+  var input=document.querySelector('.search');
+  tabs.forEach(function(t){var p=document.createElement('p');p.className='tab-tag';p.textContent=t.dataset.label;t.insertBefore(p,t.firstChild)});
+  var blocks=[].slice.call(document.querySelectorAll('.tab > *:not(.tab-tag)'));
+  function clearMarks(){document.querySelectorAll('mark').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent))});tabs.forEach(function(t){t.normalize()})}
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+  var timer;
+  input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,150)});
+  function run(){
+    clearMarks();
+    var q=input.value.trim();
+    if(q.length<2){
+      document.body.classList.remove('searching');
+      blocks.forEach(function(b){b.style.display=''});document.querySelectorAll('tbody tr').forEach(function(r){r.style.display=''});
+      tabs.forEach(function(t){t.classList.remove('hide-search')});
+      document.getElementById('noresult').style.display='none';
+      show(location.hash,false);return;
+    }
+    document.body.classList.add('searching');
+    var nq=norm(q),total=0;
+    tabs.forEach(function(t){
+      var hits=0;
+      [].slice.call(t.children).forEach(function(b){
+        if(b.classList.contains('tab-tag')) return;
+        var ok=norm(b.textContent).indexOf(nq)>-1;
+        b.style.display=ok?'':'none';
+        if(b.classList.contains('table')) b.querySelectorAll('tbody tr').forEach(function(r){r.style.display=norm(r.textContent).indexOf(nq)>-1?'':'none'});
+        if(ok){hits++;mark(b,q)}
+      });
+      t.classList.toggle('hide-search',!hits);total+=hits;
+    });
+    document.getElementById('noresult').style.display=total?'none':'block';
+    title.textContent='Kết quả tìm “'+q+'”';
+  }
+  function mark(root,q){
+    var nq=norm(q),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+    while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      if(n.parentNode.closest('pre')) return;
+      var s=n.nodeValue,ns=norm(s),i=ns.indexOf(nq);
+      if(i<0) return;
+      var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+q.length);
+      var m=document.createElement('mark');try{r.surroundContents(m)}catch(e){}
+    });
+  }
+
+  // mobile menu
+  var btn=document.querySelector('.menu');
+  btn.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');btn.setAttribute('aria-expanded',o)});
+})();
+</script>
+</body>
+</html>
